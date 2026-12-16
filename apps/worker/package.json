@@ -12,25 +12,24 @@
     "deploy": "cf deploy"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "latest",
-    "@better-auth/expo": "latest",
-    "@neondatabase/serverless": "latest",
+    "@better-auth/drizzle-adapter": "1.7.30",
+    "@better-auth/expo": "1.7.30",
+    "@neondatabase/serverless": "1.2.2",
     "@repo/receipt": "workspace:*",
-    "better-auth": "latest",
-    "client-zip": "latest",
-    "drizzle-orm": "latest",
-    "hono": "latest"
+    "better-auth": "1.7.30",
+    "client-zip": "2.6.0",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.3"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
-    "@cloudflare/workers-types": "latest",
+    "@cloudflare/vite-plugin": "2.1.0",
+    "@cloudflare/workers-types": "5.20261214.1",
     "@repo/typescript-config": "workspace:*",
-    "@types/node": "latest",
-    "cf": "latest",
-    "drizzle-kit": "latest",
-    "typescript": "latest",
-    "vite": "latest",
-    "vitest": "latest"
+    "@types/node": "26.6.12",
+    "cf": "1.1.0",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
   }
 }
-

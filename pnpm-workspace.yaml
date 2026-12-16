@@ -6,4 +6,3 @@ allowBuilds:
   workerd: true
 trustLockfile: true
 verifyDepsBeforeRun: false
-

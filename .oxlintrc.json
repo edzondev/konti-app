@@ -1,0 +1,11 @@
+{
+  "plugins": ["typescript", "react", "oxc", "unicorn"],
+  "ignorePatterns": [
+    "**/.cloudflare/**",
+    "**/.wrangler/**",
+    "**/.expo/**",
+    "**/.astro/**",
+    "**/dist/**"
+  ],
+  "rules": { "react/rules-of-hooks": "error", "react/exhaustive-deps": "error" }
+}

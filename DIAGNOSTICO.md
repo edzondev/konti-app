@@ -1,6 +1,7 @@
 # Konti · línea base 5825c8b (16/12/2026)
 
 ## Inventario
+
 - master local coincide con edzondev/konti-app pese al alias antiguo de origin.
 - pnpm 12.4.1 y Node 24.22.1 instalan el lock congelado en cinco proyectos.
 - Turbo coordina scripts locales, sin workflows de CI versionados.
@@ -10,6 +11,7 @@
 - apps/landing genera tres páginas Astro y una demo con mensajes del producto anterior.
 
 ## Ejecución
+
 - Compilan API y web, mobile carece de script de build.
 - Typecheck pasa por separado, en paralelo el compilador pierde declaraciones de dist (TS6053).
 - Pasan 86 pruebas de servidor y 82 móviles, con avisos simulados de peticiones fallidas, QR y timeout.
@@ -19,6 +21,7 @@
 - Knip 6.56 detecta dos devDependencies sin uso, una referencia sin declarar, 17 exportaciones y tres tipos sin consumidores externos.
 
 ## Retirar
+
 - Servidor anterior, adaptador HTTP, multipart externo, SDK S3 y despliegue anterior al pasar las pruebas del Worker.
 - Límite local, telemetría del servidor y extracción sin cola porque no sobreviven al ciclo de una petición.
 - Segundo proveedor OCR, arbitraje de campos y clasificación porque bastan QR, Mistral y revisión humana.

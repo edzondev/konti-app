@@ -2,13 +2,13 @@
 @import "./landing.css";
 
 @theme {
-	--color-konti-ink: #17150f;
-	--color-konti-muted: #716d63;
-	--color-konti-accent-deep: #936026;
-	--color-konti-accent-hover: #936026;
+  --color-konti-ink: #17150f;
+  --color-konti-muted: #716d63;
+  --color-konti-accent-deep: #936026;
+  --color-konti-accent-hover: #936026;
 
-	--font-sans: "Geist", system-ui, sans-serif;
-	--font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 
-	--spacing-gutter: clamp(24px, 4vw, 48px);
+  --spacing-gutter: clamp(24px, 4vw, 48px);
 }

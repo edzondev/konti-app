@@ -38,11 +38,11 @@ El sitio es 100 % estático (HTML/CSS/JS en `dist`). No necesita runtime de serv
 
 Crea un proyecto con raíz del monorepo y:
 
-| Setting | Valor |
-| --- | --- |
-| Build Command | `pnpm --filter @repo/landing build` |
-| Output Directory | `apps/landing/dist` |
-| Install Command | `pnpm install` |
-| Node.js Version | 24 |
+| Setting          | Valor                               |
+| ---------------- | ----------------------------------- |
+| Build Command    | `pnpm --filter @repo/landing build` |
+| Output Directory | `apps/landing/dist`                 |
+| Install Command  | `pnpm install`                      |
+| Node.js Version  | 24                                  |
 
 Asigna el dominio personalizado `konti.dev` (no `konti.pe`).

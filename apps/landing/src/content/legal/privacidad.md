@@ -14,11 +14,11 @@ Esta Política de Privacidad se rige por la **Ley N.° 29733 – Ley de Protecci
 
 Recopilamos los siguientes datos personales cuando utilizas Konti:
 
-| Categoría | Datos específicos | Origen |
-| --- | --- | --- |
-| **Datos de identificación y contacto** | Nombre, dirección de correo electrónico, identificador de usuario de Google | Proporcionados por ti a través de Google Sign-In |
-| **Datos de comprobantes** | Imágenes de boletas, facturas, recibos y tickets; información extraída de ellos (comercio, monto, fecha, RUC, número de comprobante, IGV) | Proporcionados por ti al escanear o importar un comprobante |
-| **Datos de uso y analítica** | Eventos de uso de la App (p. ej., apertura de sección, comprobante escaneado), tipo de dispositivo, sistema operativo, versión de la App, errores técnicos | Generados automáticamente por el uso de la App, recopilados a través de PostHog y Sentry |
+| Categoría                              | Datos específicos                                                                                                                                          | Origen                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Datos de identificación y contacto** | Nombre, dirección de correo electrónico, identificador de usuario de Google                                                                                | Proporcionados por ti a través de Google Sign-In                                         |
+| **Datos de comprobantes**              | Imágenes de boletas, facturas, recibos y tickets; información extraída de ellos (comercio, monto, fecha, RUC, número de comprobante, IGV)                  | Proporcionados por ti al escanear o importar un comprobante                              |
+| **Datos de uso y analítica**           | Eventos de uso de la App (p. ej., apertura de sección, comprobante escaneado), tipo de dispositivo, sistema operativo, versión de la App, errores técnicos | Generados automáticamente por el uso de la App, recopilados a través de PostHog y Sentry |
 
 **No recopilamos datos sensibles** (como origen racial, salud, opiniones políticas, etc.) ni datos de menores de edad.
 
@@ -46,14 +46,14 @@ Conservaremos tus datos personales mientras mantengas tu cuenta activa en Konti.
 
 Para poder ofrecerte el servicio, compartimos ciertos datos con terceros proveedores que actúan como **encargados del tratamiento** bajo nuestras instrucciones y con estrictos acuerdos de confidencialidad (DPA):
 
-| Tercero | Finalidad | Datos compartidos | País |
-| --- | --- | --- | --- |
-| **Google LLC** (Google Sign-In) | Autenticación de usuario | Nombre, correo electrónico | EE. UU. |
-| **Cloudflare, Inc.** (R2) | Almacenamiento de imágenes de comprobantes | Imágenes de comprobantes | EE. UU. (red global) |
-| **Mistral AI** | Reconocimiento óptico de caracteres (OCR) para comprobantes sin QR | Imagen del comprobante | Francia / EE. UU. |
-| **TypeSafe** (System One / Jev) | Extracción de campos del texto OCR (emisor, montos, fecha) | Texto OCR del comprobante (puede incluir nombre o documento del cliente si aparecen impresos) | EE. UU. |
-| **PostHog, Inc.** | Analítica de uso anónima | Eventos de uso, tipo de dispositivo | EE. UU. / UE |
-| **Functional Software, Inc.** (Sentry) | Monitoreo de errores | Trazas de error, datos técnicos | EE. UU. |
+| Tercero                                | Finalidad                                                          | Datos compartidos                                                                             | País                 |
+| -------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | -------------------- |
+| **Google LLC** (Google Sign-In)        | Autenticación de usuario                                           | Nombre, correo electrónico                                                                    | EE. UU.              |
+| **Cloudflare, Inc.** (R2)              | Almacenamiento de imágenes de comprobantes                         | Imágenes de comprobantes                                                                      | EE. UU. (red global) |
+| **Mistral AI**                         | Reconocimiento óptico de caracteres (OCR) para comprobantes sin QR | Imagen del comprobante                                                                        | Francia / EE. UU.    |
+| **TypeSafe** (System One / Jev)        | Extracción de campos del texto OCR (emisor, montos, fecha)         | Texto OCR del comprobante (puede incluir nombre o documento del cliente si aparecen impresos) | EE. UU.              |
+| **PostHog, Inc.**                      | Analítica de uso anónima                                           | Eventos de uso, tipo de dispositivo                                                           | EE. UU. / UE         |
+| **Functional Software, Inc.** (Sentry) | Monitoreo de errores                                               | Trazas de error, datos técnicos                                                               | EE. UU.              |
 
 **No vendemos ni compartimos tus datos personales con fines comerciales o publicitarios con terceros.**
 

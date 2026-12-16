@@ -6,31 +6,53 @@ import PaperReceipt from "./PaperReceipt.astro";
 ---
 
 <section class="hero wrap">
-	<div class="hero-copy">
-		<div class="eyebrow"><span class="small-dot"></span> TU MINI CONTADOR PERSONAL · PERÚ</div>
-		<h1>Toma una foto.<br />Entiende<br /><em>tu mes.</em></h1>
-		<p class="hero-description">
-			Las boletas se acumulan. Las dudas, también.<br class="desktop-break" /> Konti las organiza y te dice qué significan.<br class="desktop-break" /> Sin saber de contabilidad.
-		</p>
-		<div class="hero-actions">
-			<DownloadButton />
-			<a class="text-link" href="#como-funciona">Así de simple <ArrowDown size={15} /></a>
-		</div>
-		<p class="availability" id="launch-status">Próximamente en Google Play. Versión base gratuita.</p>
-		<div class="hero-signoff"><span class="tiny-line"></span> Menos cuentas pendientes. Más tranquilidad.</div>
-	</div>
-	<div class="hero-visual">
-		<div class="visual-grid"></div>
-		<div class="receipt-behind">
-			<PaperReceipt compact />
-			<span class="receipt-caption">De esto…</span>
-		</div>
-		<ProductDemo client:visible />
-		<div class="hand-note">
-			…a tenerlo claro.
-			<svg width="95" height="49" viewBox="0 0 95 49" fill="none" aria-hidden="true">
-				<path d="M89 5C78 43 44 47 7 26M7 26l5 14M7 26l16-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
-			</svg>
-		</div>
-	</div>
+  <div class="hero-copy">
+    <div class="eyebrow">
+      <span class="small-dot"></span> TU MINI CONTADOR PERSONAL · PERÚ
+    </div>
+    <h1>
+      Toma una foto.
+      <br />
+      Entiende
+      <br />
+      <em>tu mes.</em>
+    </h1>
+    <p class="hero-description">
+      Las boletas se acumulan. Las dudas, también.
+      <br class="desktop-break" /> Konti las organiza y te dice qué significan.
+      <br class="desktop-break" /> Sin saber de contabilidad.
+    </p>
+    <div class="hero-actions">
+      <DownloadButton />
+      <a class="text-link" href="#como-funciona">
+        Así de simple <ArrowDown size={15} />
+      </a>
+    </div>
+    <p class="availability" id="launch-status">
+      Próximamente en Google Play. Versión base gratuita.
+    </p>
+    <div class="hero-signoff">
+      <span class="tiny-line"></span> Menos cuentas pendientes. Más tranquilidad.
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-grid"></div>
+    <div class="receipt-behind">
+      <PaperReceipt compact />
+      <span class="receipt-caption">De esto…</span>
+    </div>
+    <ProductDemo client:visible />
+    <div class="hand-note">
+      …a tenerlo claro.
+      <svg width="95" height="49" viewBox="0 0 95 49" fill="none" aria-hidden="true">
+        <path
+          d="M89 5C78 43 44 47 7 26M7 26l5 14M7 26l16-1"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </div>
+  </div>
 </section>

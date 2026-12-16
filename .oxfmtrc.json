@@ -1,0 +1,13 @@
+{
+  "printWidth": 100,
+  "ignorePatterns": [
+    "**/.cloudflare/**",
+    "**/.wrangler/**",
+    "**/.expo/**",
+    "**/.astro/**",
+    "**/dist/**",
+    "konti-v2-mobile.html",
+    "pnpm-lock.yaml",
+    "apps/worker/drizzle/meta/**"
+  ]
+}

@@ -2,7 +2,7 @@
   "plugins": ["typescript", "react", "oxc", "unicorn"],
   "ignorePatterns": [
     "**/.cloudflare/**",
-    "**/.wrangler/**",
+
     "**/.expo/**",
     "**/.astro/**",
     "**/dist/**"

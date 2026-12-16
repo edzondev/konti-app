@@ -9,7 +9,7 @@ if (!baseURL) {
   throw new Error("EXPO_PUBLIC_API_URL is not defined");
 }
 
-const client = createAuthClient({
+export const authClient = createAuthClient({
   baseURL,
   plugins: [
     expoClient({
@@ -19,7 +19,3 @@ const client = createAuthClient({
     }),
   ],
 });
-
-export const authClient = client as typeof client & {
-  getCookie: () => Promise<string>;
-};

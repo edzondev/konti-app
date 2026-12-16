@@ -4,7 +4,13 @@ import { documents as d } from "./schema";
 import { connect, type Db, type Env } from "./db";
 import { Buffer } from "node:buffer";
 
-export function mapReceipt(raw: Record<string, unknown>) {
+function normalizeAmount(raw: string | null) {
+  const value = raw?.replace(",", ".") ?? "";
+  return amount(value) ? Number(value).toFixed(2) : null;
+}
+export function mapReceipt(
+  raw: Record<string, unknown>,
+): Receipt & { documentType: "boleta" | "factura" | "unknown" } {
   const data = Object.fromEntries(
     fields.map((k) => {
       const v = raw[k];
@@ -14,20 +20,13 @@ export function mapReceipt(raw: Record<string, unknown>) {
     }),
   ) as Receipt;
   data.documentNumber = data.documentNumber?.toUpperCase().replace(/\s/g, "") || null;
-  for (const k of ["totalAmount", "igvAmount"] as const) {
-    const n = data[k]?.replace(",", ".") ?? "";
-    data[k] = amount(n) ? Number(n).toFixed(2) : null;
-  }
+  data.totalAmount = normalizeAmount(data.totalAmount);
+  data.igvAmount = normalizeAmount(data.igvAmount);
   if (!date(data.issueDate ?? "")) data.issueDate = null;
   const type = data.documentType;
   return {
     ...data,
-    documentType:
-      type === "boleta"
-        ? ("boleta" as const)
-        : type === "factura"
-          ? ("factura" as const)
-          : ("unknown" as const),
+    documentType: type === "boleta" || type === "factura" ? type : "unknown",
   };
 }
 

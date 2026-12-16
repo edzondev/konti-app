@@ -163,7 +163,7 @@ app.patch("/documents/:id", async (c) => {
   if (body.confirmed === true && errors.length)
     return c.json({ error: "Revisa los campos marcados", fields: errors }, 422);
   const duplicateOfId = await duplicate(db, uid, id, data);
-  if (duplicateOfId && body.confirmed === true && !body.allowDuplicate)
+  if (duplicateOfId && body.confirmed === true && body.allowDuplicate !== true)
     return c.json({ error: "Ya lo tenías registrado", duplicateOfId }, 409);
   const [saved] = await db
     .update(d)

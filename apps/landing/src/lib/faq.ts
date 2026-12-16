@@ -10,11 +10,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "¿Konti calcula mis impuestos?",
-    a: "No. Organiza tus comprobantes e identifica gastos que podrían aplicar a deducciones. La deducción real depende de tu situación tributaria y de los requisitos vigentes. Confírmalo con SUNAT o tu contador.",
+    a: "No. Konti prepara tu mes para que lo revises con tu contador.",
   },
   {
-    q: "¿Tengo que clasificar cada boleta?",
-    a: "No. Konti reconoce el comercio y asigna una categoría. Por ejemplo, Plaza Vea se clasifica como supermercado y Osaka como restaurante.",
+    q: "¿Qué recibe mi contador?",
+    a: "Un ZIP con los originales y un CSV de los comprobantes confirmados.",
   },
   {
     q: "¿Y si mi comprobante no tiene QR?",
@@ -26,6 +26,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "¿Cuándo podré descargarla?",
-    a: "Konti está en la fase final de publicación para Android. El lanzamiento está estimado para octubre de 2026, después de completar la prueba cerrada. Activaremos la descarga cuando esté disponible en Google Play.",
+    a: "Konti está en la fase final de publicación para Android. Activaremos la descarga cuando esté disponible en Google Play.",
   },
 ];

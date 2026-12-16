@@ -25,6 +25,81 @@ function clean(k: Field, value: string) {
   if (k.endsWith("Amount")) return value.replace(",", ".");
   return k === "documentNumber" ? value.toUpperCase() : value;
 }
+function ReceiptField({
+  field: k,
+  draft,
+  editing,
+  edit,
+  change,
+  ruc,
+  mismatch,
+  errors,
+}: {
+  field: Field;
+  draft: DocumentRow;
+  editing?: Field;
+  edit: (field?: Field) => void;
+  change: (field: Field, value: string) => void;
+  ruc: string;
+  mismatch: boolean;
+  errors: Field[];
+}) {
+  const bad = errors.includes(k) || (k === "clientTaxId" && mismatch);
+  const numeric = k !== "issuerName" && k !== "documentNumber";
+  if (k === "clientTaxId" && draft.documentType === "boleta" && !draft.clientTaxId) return null;
+  return (
+    <View style={styles.line}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => edit(editing === k ? undefined : k)}
+        style={[styles.row, { minHeight: 44 }]}
+      >
+        <T color={bad ? amber : muted}>{labels[k]}</T>
+        <T
+          style={{ flex: 1, textAlign: "right" }}
+          mono={numeric || k === "documentNumber"}
+          color={bad ? amber : ink}
+        >
+          {draft[k] === "unknown" || !draft[k] ? "Falta revisar" : draft[k]}
+        </T>
+      </Pressable>
+      {editing === k && (
+        <View style={{ gap: 8 }}>
+          {k === "documentType" ? (
+            ["boleta", "factura"].map((type) => (
+              <Button
+                key={type}
+                tone="light"
+                onPress={() => {
+                  change(k, type);
+                  edit(undefined);
+                }}
+              >
+                {type}
+              </Button>
+            ))
+          ) : (
+            <TextInput
+              autoFocus
+              accessibilityLabel={labels[k]}
+              style={styles.input}
+              keyboardType={
+                k.endsWith("Amount") ? "decimal-pad" : numeric ? "number-pad" : "default"
+              }
+              placeholder={k === "issueDate" ? "AAAA-MM-DD" : labels[k]}
+              value={draft[k] ?? ""}
+              onChangeText={(v) => change(k, v)}
+            />
+          )}
+          {k === "clientTaxId" && mismatch && <T color={amber}>No coincide con tu RUC · {ruc}</T>}
+          <Button tone="plain" onPress={() => edit(undefined)}>
+            Listo
+          </Button>
+        </View>
+      )}
+    </View>
+  );
+}
 export function Review({
   row,
   ruc,
@@ -45,7 +120,7 @@ export function Review({
   const [duplicate, warn] = useState(!!row.duplicateOfId && !row.confirmed);
   const original = useQuery({ queryKey: ["headers", row.id], queryFn: headers, gcTime: 0 });
   const errors = invalid(draft);
-  const mismatch = ruc && draft.documentType === "factura" && draft.clientTaxId !== ruc;
+  const mismatch = !!ruc && draft.documentType === "factura" && draft.clientTaxId !== ruc;
   const path = "/documents/" + row.id;
   function change(k: Field, value: string) {
     set({ ...draft, [k]: clean(k, value) });
@@ -60,6 +135,14 @@ export function Review({
     } finally {
       lock(false);
     }
+  }
+  function confirm() {
+    if (errors[0]) return edit(errors[0]);
+    if (!mismatch) return save(true, duplicate);
+    Alert.alert("El RUC no coincide con tu perfil", "¿Confirmas el RUC impreso?", [
+      { text: "Volver" },
+      { text: "Confirmar", onPress: () => save(true, duplicate) },
+    ]);
   }
   function remove() {
     Alert.alert("¿Eliminar comprobante?", "También se eliminará el archivo.", [
@@ -135,79 +218,21 @@ export function Review({
         />
       )}
       <View>
-        {fields.map((k) => {
-          const bad = errors.includes(k) || (k === "clientTaxId" && mismatch);
-          const numeric = k !== "issuerName" && k !== "documentNumber";
-          if (k === "clientTaxId" && draft.documentType === "boleta" && !draft.clientTaxId)
-            return null;
-          return (
-            <View key={k} style={styles.line}>
-              <Pressable
-                onPress={() => edit(editing === k ? undefined : k)}
-                style={[styles.row, { minHeight: 44 }]}
-              >
-                <T color={bad ? amber : muted}>{labels[k]}</T>
-                <T
-                  style={{ flex: 1, textAlign: "right" }}
-                  mono={numeric || k === "documentNumber"}
-                  color={bad ? amber : ink}
-                >
-                  {draft[k] === "unknown" || !draft[k] ? "Falta revisar" : draft[k]}
-                </T>
-              </Pressable>
-              {editing === k && (
-                <View style={{ gap: 8 }}>
-                  {k === "documentType" ? (
-                    ["boleta", "factura"].map((type) => (
-                      <Button
-                        key={type}
-                        tone="light"
-                        onPress={() => {
-                          change(k, type);
-                          edit(undefined);
-                        }}
-                      >
-                        {type}
-                      </Button>
-                    ))
-                  ) : (
-                    <TextInput
-                      autoFocus
-                      accessibilityLabel={labels[k]}
-                      style={styles.input}
-                      keyboardType={
-                        k.endsWith("Amount") ? "decimal-pad" : numeric ? "number-pad" : "default"
-                      }
-                      placeholder={k === "issueDate" ? "AAAA-MM-DD" : labels[k]}
-                      value={draft[k] ?? ""}
-                      onChangeText={(v) => change(k, v)}
-                    />
-                  )}
-                  {k === "clientTaxId" && mismatch && (
-                    <T color={amber}>No coincide con tu RUC · {ruc}</T>
-                  )}
-                  <Button tone="plain" onPress={() => edit(undefined)}>
-                    Listo
-                  </Button>
-                </View>
-              )}
-            </View>
-          );
-        })}
+        {fields.map((field) => (
+          <ReceiptField
+            key={field}
+            field={field}
+            draft={draft}
+            editing={editing}
+            edit={edit}
+            change={change}
+            ruc={ruc}
+            mismatch={mismatch}
+            errors={errors}
+          />
+        ))}
       </View>
-      <Button
-        disabled={busy}
-        onPress={() =>
-          errors.length
-            ? edit(errors[0])
-            : mismatch
-              ? Alert.alert("El RUC no coincide con tu perfil", "¿Confirmas el RUC impreso?", [
-                  { text: "Volver" },
-                  { text: "Confirmar", onPress: () => save(true, duplicate) },
-                ])
-              : save(true, duplicate)
-        }
-      >
+      <Button disabled={busy} onPress={confirm}>
         {errors.length
           ? "Revisar " + labels[errors[0]!]
           : duplicate

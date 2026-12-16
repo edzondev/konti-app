@@ -37,16 +37,7 @@ export function archive(files: R2Bucket, rows: (typeof documents.$inferSelect)[]
       const file = await files.get(r.objectKey);
       if (!file) throw Error("Archivo ausente");
       yield {
-        name:
-          r.issueDate +
-          "_" +
-          r.issuerTaxId +
-          "_" +
-          r.documentNumber +
-          "_" +
-          r.id +
-          "." +
-          r.objectKey.split(".").pop(),
+        name: `${r.issueDate}_${r.issuerTaxId}_${r.documentNumber}_${r.id}.${r.objectKey.split(".").pop()}`,
         input: file.body,
       };
     }

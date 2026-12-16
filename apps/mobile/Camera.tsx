@@ -1,4 +1,4 @@
-import { CameraView, useCameraPermissions, scanFromURLAsync } from "expo-camera";
+import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Gallery from "expo-image-picker";
 import * as Picker from "expo-document-picker";
 import { useRef, useState } from "react";
@@ -9,10 +9,6 @@ import { parseQr } from "@repo/receipt";
 import { Button, T, report, styles, green } from "./ui";
 import type { Capture } from "./api";
 
-export async function detect(uri: string) {
-  const codes = await scanFromURLAsync(uri, ["qr"]).catch(() => []);
-  return codes.find((x) => parseQr(x.data))?.data;
-}
 export function Camera({
   close,
   send,

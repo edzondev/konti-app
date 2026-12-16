@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ActivityIndicator, ScrollView } from "react-native";
+import { ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIncomingShare } from "expo-sharing";
 import { useCapture, useMonth, useSelectedMonth, showReceipt } from "../../core/documents";
@@ -43,16 +43,15 @@ export default function Comprobantes() {
   if (list.isError) return <Button onPress={() => list.refetch()}>Reintentar carga</Button>;
   return (
     <SafeAreaView edges={["top"]} style={styles.page}>
-      <ScrollView contentContainerStyle={styles.body}>
-        <Month
-          month={month}
-          rows={list.data}
-          change={change}
-          scan={() => router.push("/camara")}
-          email={profile?.email ?? ""}
-          open={(r) => showReceipt(r.id)}
-        />
-      </ScrollView>
+      <Month
+        month={month}
+        rows={list.data}
+        change={change}
+        scan={() => router.push("/camara")}
+        email={profile?.email ?? ""}
+        open={(r) => showReceipt(r.id)}
+      />
+
       <Incoming />
     </SafeAreaView>
   );

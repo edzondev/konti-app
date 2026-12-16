@@ -479,75 +479,7 @@
     letter-spacing: 0;
     font-size: 8px;
   }
-  .category-list > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10px;
-    margin-top: 12px;
-  }
-  .category-list > div > span:first-child {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .category-list > div > span:last-child {
-    font-family: "Geist Mono", monospace;
-    font-size: 9px;
-  }
-  .category-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #d0a163;
-  }
-  .dot-1 {
-    background: #bcb29a;
-  }
-  .dot-2 {
-    background: #8c9b8b;
-  }
-  .dot-3 {
-    background: #c8a493;
-  }
-  .dot-4 {
-    background: #b8b6af;
-  }
-  .phone-deduction {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    text-align: left;
-    padding: 13px 10px;
-    background: #ede3d0;
-    border: 0;
-    border-radius: 10px;
-    margin-top: 20px;
-  }
-  .phone-deduction strong {
-    display: block;
-    font-size: 9px;
-    font-weight: 500;
-  }
-  .phone-deduction small {
-    display: block;
-    font-size: 8px;
-    color: var(--muted-text);
-    margin-top: 3px;
-  }
-  .phone-deduction > svg:last-child {
-    margin-left: auto;
-  }
-  .deduction-icon {
-    display: grid;
-    place-items: center;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    background: #e0cda8;
-    color: #71562a;
-  }
+
   .phone-camera {
     position: absolute;
     width: 37px;
@@ -601,29 +533,7 @@
     height: 3px;
     border-radius: 3px;
   }
-  .demo-tabs {
-    margin: 20px auto 0;
-    display: flex;
-    justify-content: center;
-    gap: 1px;
-    border: 1px solid var(--line);
-    padding: 4px;
-    border-radius: 24px;
-    max-width: 310px;
-    background: var(--paper);
-  }
-  .demo-tabs button {
-    font-size: 9px;
-    border: 0;
-    background: none;
-    border-radius: 20px;
-    padding: 8px 11px;
-    color: var(--muted-text);
-  }
-  .demo-tabs button[aria-selected="true"] {
-    background: var(--ink);
-    color: var(--paper);
-  }
+
   .demo-disclaimer {
     text-align: center;
     font-size: 7px;
@@ -697,56 +607,7 @@
     font-size: 9px;
     margin-top: 25px;
   }
-  .deductions-summary {
-    font-size: 11px;
-    line-height: 1.6;
-    margin-top: 12px;
-    color: var(--muted-text);
-  }
-  .deductions-amount {
-    background: #ede3d0;
-    padding: 14px;
-    border-radius: 10px;
-    margin-top: 17px;
-  }
-  .deductions-amount small {
-    font-family: "Geist Mono", monospace;
-    font-size: 6px;
-    letter-spacing: 0.7px;
-    display: block;
-    color: var(--muted-text);
-  }
-  .deductions-amount strong {
-    font-size: 29px;
-    font-weight: 400;
-    display: block;
-    margin-top: 5px;
-    letter-spacing: -1px;
-  }
-  .deductions-amount strong > span {
-    font-size: 18px;
-    color: var(--muted-text);
-  }
-  .deduction-group {
-    margin-top: 20px;
-  }
-  .deduction-group > p {
-    font-family: "Geist Mono", monospace;
-    font-size: 7px;
-    letter-spacing: 1px;
-    color: var(--muted-text);
-    margin-bottom: 9px;
-  }
-  .deduction-group > div {
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    line-height: 2.2;
-  }
-  .deduction-group b {
-    font-family: "Geist Mono", monospace;
-    font-weight: 400;
-  }
+
   .tax-note {
     font-size: 8px;
     line-height: 1.6;
@@ -765,34 +626,7 @@
     color: var(--muted-text);
     padding: 0;
   }
-  .capture-screen h3 {
-    font-size: 22px;
-    margin-top: 15px;
-  }
-  .capture-frame {
-    margin: 15px 0;
-    display: flex;
-    justify-content: center;
-    border: 1px dashed var(--amber);
-    border-radius: 10px;
-    padding: 10px;
-    background: #e7e1d5;
-  }
-  .capture-frame .paper-receipt {
-    width: 160px;
-    font-size: 5px;
-    padding: 12px;
-  }
-  .capture-frame .receipt-store {
-    font-size: 17px;
-  }
-  .capture-frame .receipt-divider {
-    margin: 8px 0;
-  }
-  .capture-frame .barcode {
-    margin: 10px auto 8px;
-    height: 18px;
-  }
+
   .demo-capture-button {
     display: flex;
     gap: 7px;
@@ -813,25 +647,7 @@
     line-height: 1.7;
     margin-top: 10px;
   }
-  .saved-result {
-    display: flex;
-    gap: 7px;
-    align-items: center;
-    background: #e2e9dc;
-    border-radius: 9px;
-    padding: 11px;
-    color: #495941;
-  }
-  .saved-result strong {
-    font-size: 9px;
-    font-weight: 500;
-    display: block;
-  }
-  .saved-result small {
-    font-size: 7px;
-    display: block;
-    margin-top: 3px;
-  }
+
   .how-section {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
@@ -1042,7 +858,7 @@
     color: var(--amber-deep);
     margin-top: 24px;
   }
-  .classification-example {
+  .package-example {
     border: 1px solid #ddd5c7;
     padding: 27px 29px;
     background: #f9f6ef;
@@ -1062,30 +878,30 @@
   .example-header > svg {
     color: var(--amber-deep);
   }
-  .classified-row {
+  .package-row {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 23px 0;
     border-bottom: 1px solid var(--line);
   }
-  .classified-row strong {
+  .package-row strong {
     display: block;
     font-size: 13px;
     font-weight: 500;
   }
-  .classified-row small {
+  .package-row small {
     display: block;
     margin-top: 5px;
     font-family: "Geist Mono", monospace;
     font-size: 10px;
     color: var(--muted-text);
   }
-  .classified-row > svg {
+  .package-row > svg {
     color: #a39c8d;
     margin-left: auto;
   }
-  .classified-row > span {
+  .package-row > span {
     min-width: 106px;
     font-size: 10px;
     padding: 8px 10px;
@@ -1094,11 +910,11 @@
     border-radius: 20px;
     color: #7c623e;
   }
-  .classified-row:nth-child(3) > span {
+  .package-row:nth-child(3) > span {
     background: #e8e4da;
     color: #756d5c;
   }
-  .classified-row:nth-child(4) > span {
+  .package-row:nth-child(4) > span {
     background: #e2e6dc;
     color: #5e6c55;
   }
@@ -1111,73 +927,7 @@
     gap: 7px;
     line-height: 1.6;
   }
-  .deduction-row {
-    margin-top: 90px;
-  }
-  .deduction-example {
-    background: #eae0ce;
-    padding: 30px 35px;
-    border-radius: 5px;
-  }
-  .deduction-example h3 {
-    font-size: 28px;
-    line-height: 1.3;
-    letter-spacing: -0.9px;
-    font-weight: 400;
-    margin-top: 23px;
-  }
-  .deduction-example-total {
-    font-size: 37px;
-    letter-spacing: -1.4px;
-    font-weight: 300;
-    margin: 23px 0 25px;
-  }
-  .deduction-example-total > span {
-    font-size: 21px;
-    color: #8b7a61;
-  }
-  .deduction-example-total > small {
-    display: block;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--muted-text);
-    margin-top: 6px;
-  }
-  .deduction-category {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #cbbb9f;
-    font-size: 12px;
-    padding: 15px 0;
-  }
-  .deduction-category > span:last-child {
-    color: #82745f;
-    font-size: 10px;
-  }
-  .deduction-example .example-footer {
-    border-top: 1px solid #cbbb9f;
-    padding-top: 16px;
-    margin-top: 0;
-    font-size: 8px;
-  }
-  .tax-disclaimer {
-    display: flex;
-    gap: 10px;
-    margin-top: 26px;
-    max-width: 380px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    color: var(--muted-text);
-  }
-  .tax-disclaimer > svg {
-    flex-shrink: 0;
-    color: #9b835f;
-  }
-  .tax-disclaimer p {
-    font-size: 10px;
-    line-height: 1.8;
-  }
+
   .personal-note {
     display: flex;
     justify-content: center;
@@ -1448,17 +1198,17 @@
       margin-left: 0;
       gap: 23px;
     }
-    .classification-example {
+    .package-example {
       padding: 24px;
     }
-    .classified-row {
+    .package-row {
       gap: 6px;
     }
-    .classified-row > span {
+    .package-row > span {
       min-width: 93px;
       font-size: 9px;
     }
-    .classified-row strong {
+    .package-row strong {
       font-size: 11px;
     }
   }
@@ -1578,24 +1328,19 @@
     .feature-copy > p {
       font-size: 12px;
     }
-    .classification-example {
+    .package-example {
       padding: 20px;
     }
-    .classified-row {
+    .package-row {
       flex-wrap: wrap;
     }
-    .classified-row > span {
+    .package-row > span {
       min-width: 90px;
     }
     .example-header {
       font-size: 6px;
     }
-    .deduction-example {
-      padding: 25px;
-    }
-    .deduction-example h3 {
-      font-size: 24px;
-    }
+
     .personal-note {
       gap: 40px;
     }
@@ -1727,12 +1472,7 @@
       left: 7px;
       top: -28px;
     }
-    .demo-tabs button {
-      padding: 8px 10px;
-    }
-    .demo-tabs {
-      width: 290px;
-    }
+
     .hand-note {
       display: none;
     }
@@ -1866,38 +1606,27 @@
       font-size: 9px;
       margin-top: 19px;
     }
-    .classification-example {
+    .package-example {
       padding: 24px;
     }
     .example-header {
       font-size: 7px;
     }
-    .classified-row strong {
+    .package-row strong {
       font-size: 12px;
     }
-    .classified-row {
+    .package-row {
       gap: 10px;
       flex-wrap: nowrap;
     }
-    .classified-row > span {
+    .package-row > span {
       font-size: 9px;
       min-width: 96px;
     }
     .example-footer {
       font-size: 8px;
     }
-    .deduction-row {
-      margin-top: 58px;
-    }
-    .deduction-row .feature-copy {
-      grid-row: 1;
-    }
-    .deduction-example {
-      padding: 28px;
-    }
-    .deduction-example h3 {
-      font-size: 26px;
-    }
+
     .personal-note {
       gap: 23px;
       padding: 38px 0;
@@ -2043,13 +1772,13 @@
     .final-inner h2 {
       font-size: 35px;
     }
-    .classified-row {
+    .package-row {
       gap: 5px;
     }
-    .classified-row strong {
+    .package-row strong {
       font-size: 11px;
     }
-    .classification-example {
+    .package-example {
       padding: 20px;
     }
     .voice-example blockquote {
@@ -2074,20 +1803,11 @@
   .accountant-phrase {
     margin-bottom: 17px;
   }
-  .category-list > div {
-    margin-top: 10px;
-  }
-  .phone-deduction {
-    margin-top: 14px;
-  }
+
   .visual-grid {
     max-width: 100%;
   }
   @media (max-width: 370px) {
-    .demo-tabs {
-      width: 275px;
-      max-width: 100%;
-    }
     .hero-visual {
       width: 100%;
       margin-left: 0;

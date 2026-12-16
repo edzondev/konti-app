@@ -16,8 +16,7 @@ Konti es una **herramienta de gestión de comprobantes de pago personales** que 
 
 - Capturar y almacenar imágenes de comprobantes (boletas, facturas, etc.).
 - Extraer automáticamente información de los comprobantes mediante OCR y códigos QR.
-- Organizar y clasificar los gastos por categorías.
-- Visualizar resúmenes de gastos y posibles deducciones tributarias.
+- Verificar los datos de los comprobantes y compartir el paquete mensual con tu contador.
 
 **Konti no es un servicio de asesoría contable, fiscal o legal**. La información proporcionada por la App es de carácter orientativo y no sustituye el consejo de un Contador Público Colegiado o de un asesor fiscal habilitado.
 

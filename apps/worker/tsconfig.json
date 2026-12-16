@@ -8,5 +8,5 @@
     "types": ["@cloudflare/workers-types", "node"],
     "lib": ["ES2024", "DOM", "DOM.Iterable"]
   },
-  "include": ["src"]
+  "include": ["src", "cloudflare.config.ts", "vite.config.mts", "drizzle.config.ts"]
 }

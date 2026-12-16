@@ -3,7 +3,8 @@ import { Alert } from "react-native";
 import { router } from "expo-router";
 import { monthInLima, type DocumentRow } from "@repo/receipt";
 import { api, upload, Duplicate, type Capture } from "../api";
-import { detect } from "../Camera";
+import { scanFromURLAsync } from "expo-camera";
+import { parseQr } from "@repo/receipt";
 import { report } from "../ui";
 export function showReceipt(id: string) {
   router.push({ pathname: "/comprobante/[id]", params: { id } });
@@ -14,6 +15,10 @@ export function useMonth(month: string) {
     queryFn: () => api<DocumentRow[]>("/documents?month=" + month),
     refetchInterval: (q) => (q.state.data?.some((r) => r.status === "pending") ? 2500 : false),
   });
+}
+async function detect(uri: string) {
+  const codes = await scanFromURLAsync(uri, ["qr"]).catch(() => []);
+  return codes.find((x) => parseQr(x.data))?.data;
 }
 async function capture(input: Capture) {
   const qr = input.qr ?? (input.type.startsWith("image/") ? await detect(input.uri) : undefined);

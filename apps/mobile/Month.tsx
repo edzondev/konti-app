@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Pressable } from "react-native";
+import { View, Pressable, FlatList } from "react-native";
 import { Check, ChevronLeft, ChevronRight, Camera } from "lucide-react-native";
 import type { DocumentRow } from "@repo/receipt";
 import { share } from "./api";
@@ -64,60 +64,39 @@ export function Month({
   );
   return (
     <>
-      <View style={[styles.row, { justifyContent: "space-between" }]}>
-        <Button label="Mes anterior" tone="plain" onPress={() => move(-1)}>
-          <ChevronLeft color={green} />
-        </Button>
-        <T strong size={20}>
-          {label}
-        </T>
-        <Button label="Mes siguiente" tone="plain" onPress={() => move(1)}>
-          <ChevronRight color={green} />
-        </Button>
-      </View>
-      {hero}
-      {!rows.length ? (
-        <View style={{ alignItems: "center", gap: 14, paddingVertical: 40 }}>
-          <Camera color={green} size={40} />
-          <T strong size={22}>
-            Tu mes empieza aquí
-          </T>
-          <T color={muted}>Guarda una boleta o factura para comenzar.</T>
-          <Button onPress={scan}>Tomar una foto</Button>
-        </View>
-      ) : (
-        <View>
-          {rows.map((r) => (
-            <Pressable
-              accessibilityRole="button"
-              key={r.id}
-              onPress={() => open(r)}
-              style={[styles.row, styles.line]}
-            >
-              <View style={{ flex: 1, gap: 5 }}>
-                <T strong numberOfLines={1}>
-                  {r.issuerName || r.documentNumber || "Comprobante"}
-                </T>
-                <T mono color={muted} size={13}>
-                  {r.issueDate || "Sin fecha"} ·{" "}
-                  {r.documentType === "unknown" ? "—" : r.documentType}
-                </T>
-              </View>
-              <View style={{ alignItems: "flex-end", gap: 5 }}>
-                <T mono strong>
-                  {r.totalAmount ? money(Number(r.totalAmount)) : "—"}
-                </T>
-                <View style={styles.row}>
-                  {r.confirmed && <Check color={green} size={15} />}
-                  <T size={13} color={r.confirmed ? green : r.status === "pending" ? muted : amber}>
-                    {r.confirmed ? "Listo" : r.status === "pending" ? "Leyendo…" : "Falta revisar"}
-                  </T>
-                </View>
-              </View>
-            </Pressable>
-          ))}
-        </View>
-      )}
+      <FlatList
+        data={rows}
+        keyExtractor={(r) => r.id}
+        contentContainerStyle={styles.body}
+        ListHeaderComponent={
+          <View style={{ gap: 16 }}>
+            {" "}
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <Button label="Mes anterior" tone="plain" onPress={() => move(-1)}>
+                <ChevronLeft color={green} />
+              </Button>
+              <T strong size={20}>
+                {label}
+              </T>
+              <Button label="Mes siguiente" tone="plain" onPress={() => move(1)}>
+                <ChevronRight color={green} />
+              </Button>
+            </View>
+            {hero}
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={{ alignItems: "center", gap: 14, paddingVertical: 40 }}>
+            <Camera color={green} size={40} />
+            <T strong size={22}>
+              Tu mes empieza aquí
+            </T>
+            <T color={muted}>Guarda una boleta o factura para comenzar.</T>
+            <Button onPress={scan}>Tomar una foto</Button>
+          </View>
+        }
+        renderItem={({ item }) => <LedgerRow row={item} open={open} />}
+      />
       {show && (
         <Sheet title="Enviar al contador" close={() => preview(false)}>
           {hero}
@@ -147,5 +126,36 @@ export function Month({
         </Sheet>
       )}
     </>
+  );
+}
+
+function LedgerRow({ row: r, open }: { row: DocumentRow; open: (row: DocumentRow) => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+
+      onPress={() => open(r)}
+      style={[styles.row, styles.line]}
+    >
+      <View style={{ flex: 1, gap: 5 }}>
+        <T strong numberOfLines={1}>
+          {r.issuerName || r.documentNumber || "Comprobante"}
+        </T>
+        <T mono color={muted} size={13}>
+          {r.issueDate || "Sin fecha"} · {r.documentType === "unknown" ? "—" : r.documentType}
+        </T>
+      </View>
+      <View style={{ alignItems: "flex-end", gap: 5 }}>
+        <T mono strong>
+          {r.totalAmount ? money(Number(r.totalAmount)) : "—"}
+        </T>
+        <View style={styles.row}>
+          {r.confirmed && <Check color={green} size={15} />}
+          <T size={13} color={r.confirmed ? green : r.status === "pending" ? muted : amber}>
+            {r.confirmed ? "Listo" : r.status === "pending" ? "Leyendo…" : "Falta revisar"}
+          </T>
+        </View>
+      </View>
+    </Pressable>
   );
 }

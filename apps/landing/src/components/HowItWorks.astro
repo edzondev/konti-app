@@ -3,30 +3,42 @@ import { ArrowRight, Camera, ScanLine, Sparkles } from "lucide-react";
 ---
 
 <section class="how-section wrap" id="como-funciona">
-	<div class="section-heading">
-		<span class="eyebrow">NO TIENES QUE HACER MÁS</span>
-		<span class="mono-note">Tú tomas la foto. Konti hace el resto.</span>
-	</div>
-	<div class="steps">
-		<div class="step">
-			<span class="step-number">01</span>
-			<Camera size={23} strokeWidth={1.4} />
-			<h2>Toma una foto.</h2>
-			<p>Una boleta, factura o recibo.<br />Con QR o sin él.</p>
-		</div>
-		<ArrowRight className="step-arrow" size={21} strokeWidth={1} />
-		<div class="step">
-			<span class="step-number">02</span>
-			<ScanLine size={23} strokeWidth={1.4} />
-			<h2>Konti lo entiende.</h2>
-			<p>Reconoce el comercio, el monto<br />y la categoría. Sin etiquetar nada.</p>
-		</div>
-		<ArrowRight className="step-arrow" size={21} strokeWidth={1} />
-		<div class="step">
-			<span class="step-number">03</span>
-			<Sparkles size={23} strokeWidth={1.4} />
-			<h2>Tú lo tienes claro.</h2>
-			<p>Cuánto gastaste, en qué y qué<br />podría aplicar a tu declaración.</p>
-		</div>
-	</div>
+  <div class="section-heading">
+    <span class="eyebrow">NO TIENES QUE HACER MÁS</span>
+    <span class="mono-note">Tú tomas la foto. Konti hace el resto.</span>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-number">01</span>
+      <Camera size={23} strokeWidth={1.4} />
+      <h2>Toma una foto.</h2>
+      <p>
+        Una boleta, factura o recibo.
+        <br />
+        Con QR o sin él.
+      </p>
+    </div>
+    <ArrowRight className="step-arrow" size={21} strokeWidth={1} />
+    <div class="step">
+      <span class="step-number">02</span>
+      <ScanLine size={23} strokeWidth={1.4} />
+      <h2>Konti lo entiende.</h2>
+      <p>
+        Lee el QR o el texto.
+        <br />
+        Tú revisas los datos.
+      </p>
+    </div>
+    <ArrowRight className="step-arrow" size={21} strokeWidth={1} />
+    <div class="step">
+      <span class="step-number">03</span>
+      <Sparkles size={23} strokeWidth={1.4} />
+      <h2>Tú lo tienes claro.</h2>
+      <p>
+        Comparte el CSV y las fotos
+        <br />
+        con tu contador.
+      </p>
+    </div>
+  </div>
 </section>

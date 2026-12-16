@@ -1,0 +1,36 @@
+{
+  "name": "@repo/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.dev.vars migrate.mjs",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.30",
+    "@better-auth/expo": "1.7.30",
+    "@neondatabase/serverless": "1.2.2",
+    "@repo/receipt": "workspace:*",
+    "better-auth": "1.7.30",
+    "client-zip": "2.6.0",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.1.0",
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "26.6.12",
+    "cf": "1.1.0",
+    "drizzle-kit": "0.31.11",
+    "fflate": "^0.8.4",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

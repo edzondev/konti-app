@@ -5,8 +5,7 @@ import {ruc} from '@repo/receipt'
 import {authClient} from './core/auth-client'
 import {api} from './api'
 import {Button,T,Sheet,green,muted,report,styles} from './ui'
-export type Profile={tax:string;email:string}
-export const key=(id:string)=>'konti.profile.'+id
+import {key,type Profile} from './core/use-profile'
 function Legal(){
  return <View style={[styles.row,{justifyContent:'center'}]}>{['privacidad','terminos'].map(k=><Button key={k} tone="plain" onPress={()=>Linking.openURL('https://konti.dev/'+k+'/')}>{k==='terminos'?'Términos':'Privacidad'}</Button>)}</View>
 }

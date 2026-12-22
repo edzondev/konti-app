@@ -1,3 +1,2 @@
-.cloudflare/
 .dev.vars*
 !.dev.vars.example

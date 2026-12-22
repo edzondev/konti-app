@@ -18,9 +18,12 @@ coverage
 # Turbo
 .turbo
 
-# Vercel
-.vercel
+# Cloudflare
+.cloudflare/
+
+# Astro
 .astro/
+
 # Build Outputs
 .next/
 out/

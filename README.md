@@ -16,10 +16,21 @@ Konti organiza boletas y facturas en soles para entregarlas al contador. El usua
 Neon por HTTP permite conectar Drizzle sin pool ni proxy adicional. El Worker usa Better Auth con Google y Expo bajo `/api/auth`. Las demás rutas requieren la cookie de sesión.
 
 - `POST /documents` recibe multipart con file, source y qr opcional. Máximo 10 MiB por JPG, PNG, WebP o PDF.
-- La app detecta el QR en la captura o imagen y lo adjunta como metadato de R2. La cola solo transporta el ID. El consumidor interpreta el QR y usa Mistral para documentos sin QR válido (primera página). El nombre comercial puede faltar en el QR y se completa al revisar.
+- La app detecta el QR en la captura o imagen y lo adjunta como metadato de R2. La cola solo transporta el ID. El consumidor interpreta el QR y usa Mistral para documentos sin QR válido (primera página). El QR no trae el nombre del comercio ni la moneda: el nombre se toma de un comprobante anterior del mismo RUC y la moneda se asume en soles hasta que el usuario la cambie.
 - `GET /documents?month=YYYY-MM` agrupa por emisión, usando la captura en Lima si falta la fecha. El comprobante puede cambiar de mes al leerse.
 - `GET /documents/:id`, `GET /documents/:id/image`, `PATCH /documents/:id` y `DELETE /documents/:id` trabajan sobre documentos propios. Para confirmar usa confirmed=true. Los posibles duplicados requieren allowDuplicate=true.
-- `GET /exports?month=YYYY-MM` entrega un ZIP con CSV UTF-8 y originales confirmados. Añade `&format=csv` para obtener solo la tabla.
+- `POST /documents/:id/retry` vuelve a encolar una lectura fallida. Una lectura sin respuesta durante 15 minutos se considera fallida.
+- `GET /exports?month=YYYY-MM` entrega un ZIP con CSV UTF-8 y originales confirmados. Añade `&format=csv` para obtener solo la tabla. Si falta un original en R2, el ZIP incluye `ORIGINALES-AUSENTES.txt`.
 - `DELETE /me` elimina los originales y la cuenta.
 
-Para publicar configura en Cloudflare las claves del ejemplo, el bucket existente app-konti y la cola konti-ocr. Usa `pnpm --filter @repo/worker deploy` con la cuenta correspondiente. Actualiza el callback de Google y la URL pública de Expo antes de distribuir.
+Límites: 30 subidas o reintentos por minuto y usuario (`UPLOADS`) y `OCR_MONTHLY_LIMIT` páginas enviadas a Mistral al mes entre todos los usuarios. Al superar el tope, los comprobantes sin QR se completan a mano.
+
+Las pruebas del Worker aplican las migraciones sobre Postgres en memoria (PGlite), sin servicios externos.
+
+## Publicar
+
+1. `konti.dev` debe ser una zona activa en la misma cuenta de Cloudflare que el bucket `app-konti` y la cola `konti-ocr`. El dominio se define en `apps/worker/cloudflare.config.ts`.
+2. Carga los secretos de `.dev.vars.example` con `BETTER_AUTH_URL=https://api.konti.dev`. Usa `BETTER_AUTH_SECRET` nuevo y aleatorio.
+3. Añade `https://api.konti.dev/api/auth/callback/google` a los redirect URI del cliente web de Google.
+4. Ejecuta `db:migrate` contra la base de producción y luego `pnpm --filter @repo/worker deploy`. Las migraciones solo añaden columnas y tablas, así que el servidor anterior sigue funcionando.
+5. Define `EXPO_PUBLIC_API_URL=https://api.konti.dev` en EAS y distribuye la app 2.0. Mantén el servidor anterior hasta que nadie use la versión previa.

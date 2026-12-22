@@ -36,6 +36,13 @@
       "when": 1797437418569,
       "tag": "0004_receipt_review",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797905184835,
+      "tag": "0005_ocr_usage",
+      "breakpoints": true
     }
   ]
 }

@@ -95,3 +95,9 @@ export const documents = pgTable(
     index("documents_sha256_idx").on(table.sha256),
   ],
 );
+
+/** Páginas enviadas a Mistral por mes (America/Lima), para respetar OCR_MONTHLY_LIMIT. */
+export const ocrUsage = pgTable("ocr_usage", {
+  month: text("month").primaryKey(),
+  pages: integer("pages").notNull(),
+});

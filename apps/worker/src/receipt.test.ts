@@ -1,5 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { amount, date, invalid, monthInLima, parseQr, ruc, type Receipt } from "@repo/receipt";
+import {
+  amount,
+  date,
+  invalid,
+  monthInLima,
+  parseAmount,
+  parseQr,
+  ruc,
+  type Receipt,
+} from "@repo/receipt";
 import { mapReceipt } from "./read";
 import { csv } from "./export";
 
@@ -10,6 +19,7 @@ const invoice: Receipt = {
   documentNumber: "F001-000017",
   issueDate: "2024-02-29",
   clientTaxId: "10412345679",
+  currencyCode: "PEN",
   totalAmount: "118.00",
   igvAmount: "18.00",
 };
@@ -18,7 +28,7 @@ describe("QR de comprobantes", () => {
   it("respeta posiciones, ceros y RUC del adquirente", () => {
     expect(
       parseQr("20100070970|01|F001|000017|18.00|118.00|2024-02-29|6|10412345679|hash|"),
-    ).toEqual({ ...invoice, issuerName: null });
+    ).toEqual({ ...invoice, issuerName: null, currencyCode: null });
   });
   it("distingue DNI de RUC en una boleta sin IGV", () => {
     expect(parseQr("20100070970|03|B012|25|0.00|12.00|2026-12-02|1|12345678")).toMatchObject({
@@ -49,6 +59,26 @@ it("normaliza montos del OCR sin convertir faltantes en cero", () => {
     igvAmount: null,
   });
 });
+it.each([
+  ["1,234.50", "1234.50"],
+  ["1.234,50", "1234.50"],
+  ["12,345,678.9", "12345678.90"],
+  ["1,234", "1234.00"],
+  ["S/ 25,90", "25.90"],
+  ["US$ 10", "10.00"],
+  ["1.234", null],
+  ["1,23,456.00", null],
+  ["-5.00", null],
+  ["1e4", null],
+  [null, null],
+])("interpreta el monto %s como %s", (raw, value) => expect(parseAmount(raw)).toBe(value));
+it.each([
+  ["BOLETA DE VENTA ELECTRÓNICA", "boleta"],
+  ["Factura electrónica", "factura"],
+  ["Nota de crédito de la factura F001-1", "unknown"],
+])("clasifica %s como %s", (documentType, expected) =>
+  expect(mapReceipt({ documentType }).documentType).toBe(expected),
+);
 it("solo exige RUC del cliente en la factura", () => {
   expect(invalid(invoice)).toEqual([]);
   expect(invalid({ ...invoice, clientTaxId: null })).toEqual(["clientTaxId"]);
@@ -68,9 +98,9 @@ it("marca solo el IGV si supera el total", () =>
   expect(invalid({ ...invoice, igvAmount: "118.01" })).toEqual(["igvAmount"]));
 it("usa el último día de Lima aunque haya cambiado el año UTC", () =>
   expect(monthInLima(new Date("2026-01-01T04:59:59Z"))).toBe("2025-12"));
-it("exporta ocho columnas en orden, preservando acentos y comillas", () => {
+it("exporta nueve columnas en orden, preservando acentos y comillas", () => {
   expect(csv([invoice])).toBe(
-    '\uFEFFFecha,Tipo,Serie-correlativo,RUC emisor,Emisor,RUC cliente,Total,IGV\r\n"2024-02-29","factura","F001-000017","20100070970","Café ""Lima"", SAC","10412345679","118.00","18.00"\r\n',
+    '\uFEFFFecha,Tipo,Serie-correlativo,RUC emisor,Emisor,RUC cliente,Moneda,Total,IGV\r\n"2024-02-29","factura","F001-000017","20100070970","Café ""Lima"", SAC","10412345679","PEN","118.00","18.00"\r\n',
   );
 });
 it("neutraliza fórmulas y saltos de línea en nombres", () =>

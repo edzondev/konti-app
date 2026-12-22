@@ -1,35 +1,28 @@
-import { Hono } from "hono";
+import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { and, eq, isNull, desc, sql } from "drizzle-orm";
 import { invalid, parseQr } from "@repo/receipt";
 import { auth, connect, type Db, type Env } from "./db";
 import { documents as d, user } from "./schema";
-import { duplicate, queue, mapReceipt } from "./read";
+import { duplicate, enqueue, mapReceipt, queue, type Row } from "./read";
 import { archive, csv } from "./export";
-const app = new Hono<{ Bindings: Env; Variables: { db: Db; uid: string } }>();
+type App = { Bindings: Env; Variables: { db: Db; uid: string } };
+const app = new Hono<App>();
 const alive = (uid: string) => and(eq(d.userId, uid), isNull(d.deletedAt));
 const owned = (uid: string, id: string) => and(alive(uid), eq(d.id, id));
-type Row = typeof d.$inferSelect;
+// Los reintentos de la cola duran unos nueve minutos. Pasado este plazo ya nadie leerá el archivo.
+const STUCK_MS = 15 * 60_000;
 function view(r: Row) {
-  const {
-    id,
-    status,
-    confirmed,
-    mimeType,
-    duplicateOfId,
-    createdAt,
-    extractionSource,
-    currencyCode,
-  } = r;
+  const { id, confirmed, mimeType, duplicateOfId, createdAt, extractionSource } = r;
+  const stuck = r.status === "pending" && Date.now() - r.updatedAt.getTime() > STUCK_MS;
   return {
     id,
-    status,
+    status: stuck ? "failed" : r.status,
     confirmed,
     mimeType,
     duplicateOfId,
     createdAt,
     extractionSource,
-    currencyCode,
     ...mapReceipt(r),
   };
 }
@@ -42,11 +35,9 @@ app.use("*", async (c, next) => {
   c.set("uid", session.user.id);
   await next();
 });
-app.on("GET", ["/documents", "/exports"], async (c) => {
-  const month = c.req.query("month");
-  if (!month || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month))
-    return c.json({ error: "Mes inválido" }, 400);
-  const rows = await c.var.db
+/** Comprobantes del mes: por emisión o, si falta la fecha, por captura en Lima. */
+async function monthRows(c: Context<App>, month: string) {
+  return c.var.db
     .select()
     .from(d)
     .where(
@@ -56,8 +47,18 @@ app.on("GET", ["/documents", "/exports"], async (c) => {
       ),
     )
     .orderBy(desc(d.issueDate), desc(d.createdAt));
-  if (c.req.path === "/documents") return c.json(rows.map(view));
-  const ready = rows.filter((r) => r.confirmed);
+}
+const validMonth: MiddlewareHandler<App> = async (c, next) => {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(c.req.query("month") ?? ""))
+    return c.json({ error: "Mes inválido" }, 400);
+  await next();
+};
+app.get("/documents", validMonth, async (c) =>
+  c.json((await monthRows(c, c.req.query("month")!)).map(view)),
+);
+app.get("/exports", validMonth, async (c) => {
+  const month = c.req.query("month")!;
+  const ready = (await monthRows(c, month)).filter((r) => r.confirmed);
   if (!ready.length) return c.json({ error: "No hay comprobantes confirmados" }, 409);
   if (c.req.query("format") === "csv")
     return new Response(csv(ready), {
@@ -66,13 +67,19 @@ app.on("GET", ["/documents", "/exports"], async (c) => {
   return archive(c.env.FILES, ready, month);
 });
 
+/** Cada lectura puede costar una página de OCR. */
+const limitReads: MiddlewareHandler<App> = async (c, next) => {
+  const { success } = await c.env.UPLOADS.limit({ key: c.var.uid });
+  if (!success) return c.json({ error: "Espera un minuto antes de guardar más" }, 429);
+  await next();
+};
 const formats: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
   "application/pdf": "pdf",
 };
-app.post("/documents", bodyLimit({ maxSize: 11 * 1024 * 1024 }), async (c) => {
+app.post("/documents", limitReads, bodyLimit({ maxSize: 11 * 1024 * 1024 }), async (c) => {
   const { db, uid: userId } = c.var;
   const { file, qr, source } = await c.req.parseBody();
   if (
@@ -118,42 +125,49 @@ app.post("/documents", bodyLimit({ maxSize: 11 * 1024 * 1024 }), async (c) => {
       .where(and(alive(userId), eq(d.sha256, sha256)));
     return c.json({ error: "Ya lo tenías registrado", existing: existing && view(existing) }, 409);
   }
-  try {
-    await c.env.OCR.send(row.id);
-  } catch {
-    await db.update(d).set({ status: "failed" }).where(owned(userId, row.id));
-    row.status = "failed";
-  }
-  return c.json(view(row), 201);
+  return c.json(view(await enqueue(db, c.env, row)), 201);
 });
 app.use("/documents/:id/*", async (c, next) => {
   if (!/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(c.req.param("id") ?? ""))
     return c.notFound();
   await next();
 });
-app.on("GET", ["/documents/:id", "/documents/:id/image"], async (c) => {
-  const [row] = await c.var.db
-    .select()
-    .from(d)
-    .where(owned(c.var.uid, c.req.param("id")!));
+async function findOwned(c: Context<App>, id: string) {
+  const [row] = await c.var.db.select().from(d).where(owned(c.var.uid, id));
+  return row;
+}
+app.get("/documents/:id", async (c) => {
+  const row = await findOwned(c, c.req.param("id"));
+  return row ? c.json(view(row)) : c.notFound();
+});
+app.get("/documents/:id/image", async (c) => {
+  const row = await findOwned(c, c.req.param("id"));
+  const file = row && (await c.env.FILES.get(row.objectKey));
+  if (!file) return c.notFound();
+  return new Response(file.body, {
+    headers: {
+      "Content-Type": row.mimeType,
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+});
+app.post("/documents/:id/retry", limitReads, async (c) => {
+  const { db, uid } = c.var;
+  const row = await findOwned(c, c.req.param("id"));
   if (!row) return c.notFound();
-  if (!c.req.path.endsWith("/image")) return c.json(view(row));
-  const file = await c.env.FILES.get(row.objectKey);
-  return file
-    ? new Response(file.body, {
-        headers: {
-          "Content-Type": row.mimeType,
-          "Cache-Control": "private, no-store",
-          "X-Content-Type-Options": "nosniff",
-        },
-      })
-    : c.notFound();
+  if (view(row).status !== "failed") return c.json({ error: "Este comprobante ya se leyó" }, 409);
+  const [reset] = await db
+    .update(d)
+    .set({ status: "pending", updatedAt: new Date() })
+    .where(owned(uid, row.id))
+    .returning();
+  return reset ? c.json(view(await enqueue(db, c.env, reset))) : c.notFound();
 });
 app.patch("/documents/:id", async (c) => {
   const { db, uid } = c.var;
   const id = c.req.param("id");
-  const where = owned(uid, id);
-  const [row] = await db.select().from(d).where(where);
+  const row = await findOwned(c, id);
   if (!row) return c.notFound();
   const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body))
@@ -162,7 +176,7 @@ app.patch("/documents/:id", async (c) => {
   const errors = invalid(data);
   if (body.confirmed === true && errors.length)
     return c.json({ error: "Revisa los campos marcados", fields: errors }, 422);
-  const duplicateOfId = await duplicate(db, uid, id, data);
+  const duplicateOfId = await duplicate(db, row, data);
   if (duplicateOfId && body.confirmed === true && body.allowDuplicate !== true)
     return c.json({ error: "Ya lo tenías registrado", duplicateOfId }, 409);
   const [saved] = await db
@@ -172,21 +186,19 @@ app.patch("/documents/:id", async (c) => {
       duplicateOfId,
       confirmed: body.confirmed === true,
       status: "ready",
-      currencyCode: "PEN",
       extractionSource: row.extractionSource ?? "manual",
       wasUserCorrected: true,
       updatedAt: new Date(),
     })
-    .where(where)
+    .where(owned(uid, id))
     .returning();
   return saved ? c.json(view(saved)) : c.notFound();
 });
 app.delete("/documents/:id", async (c) => {
-  const where = owned(c.var.uid, c.req.param("id"));
-  const [row] = await c.var.db.select().from(d).where(where);
+  const row = await findOwned(c, c.req.param("id"));
   if (!row) return c.notFound();
   await c.env.FILES.delete(row.objectKey);
-  await c.var.db.delete(d).where(where);
+  await c.var.db.delete(d).where(eq(d.id, row.id));
   return c.body(null, 204);
 });
 app.delete("/me", async (c) => {

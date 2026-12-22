@@ -5,6 +5,7 @@ export const fields = [
   "documentNumber",
   "issueDate",
   "clientTaxId",
+  "currencyCode",
   "totalAmount",
   "igvAmount",
 ] as const;
@@ -18,7 +19,6 @@ export type DocumentRow = Receipt & {
   mimeType: string;
   extractionSource: string | null;
   createdAt: string;
-  currencyCode: string | null;
 };
 
 export function ruc(value: string) {
@@ -36,6 +36,18 @@ export function date(value: string) {
 export function amount(value: string) {
   return /^\d{1,12}(\.\d{1,2})?$/.test(value);
 }
+/**
+ * "1,234.50", "1.234,50" y "S/ 25,90" → "1234.50", "1234.50" y "25.90".
+ * Lo ambiguo o inválido queda en null para que el usuario lo revise.
+ */
+export function parseAmount(raw: string | null) {
+  const text = (raw ?? "").replace(/\s/g, "").replace(/^(S\/\.?|US\$|\$|PEN|USD)/i, "");
+  let value = text.replace(",", ".");
+  if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(text)) value = text.replaceAll(",", "");
+  else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(text))
+    value = text.replaceAll(".", "").replace(",", ".");
+  return amount(value) ? Number(value).toFixed(2) : null;
+}
 export function invalid(d: Receipt) {
   const valid: Record<Field, boolean> = {
     issuerName: !!d.issuerName?.trim(),
@@ -44,6 +56,7 @@ export function invalid(d: Receipt) {
     documentNumber: /^[A-Z0-9]{1,4}-\d{1,8}$/.test(d.documentNumber ?? ""),
     issueDate: date(d.issueDate ?? ""),
     clientTaxId: d.clientTaxId ? ruc(d.clientTaxId) : d.documentType !== "factura",
+    currencyCode: d.currencyCode === "PEN" || d.currencyCode === "USD",
     totalAmount: amount(d.totalAmount ?? "") && Number(d.totalAmount) > 0,
     igvAmount:
       amount(d.igvAmount ?? "") &&
@@ -51,7 +64,7 @@ export function invalid(d: Receipt) {
   };
   return fields.filter((k) => !valid[k]);
 }
-export function parseQr(raw: string) {
+export function parseQr(raw: string): Receipt | null {
   const [issuerTaxId, code, series, num, igvAmount, totalAmount, issueDate, identity, client] = raw
     .split("|")
     .map((p) => p.trim());
@@ -76,6 +89,8 @@ export function parseQr(raw: string) {
     totalAmount: totalAmount!,
     clientTaxId: identity === "6" ? client || null : null,
     issuerName: null,
+    // El QR de SUNAT no trae la moneda.
+    currencyCode: null,
   };
 }
 export function monthInLima(now = new Date()) {

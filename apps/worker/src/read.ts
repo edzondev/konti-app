@@ -6,9 +6,9 @@ import { connect, type Db, type Env } from "./db";
 
 export type Row = typeof d.$inferSelect;
 
-export function mapReceipt(
-  raw: Record<string, unknown>,
-): Receipt & { documentType: "boleta" | "factura" | "unknown" } {
+type Reading = Receipt & { documentType: "boleta" | "factura" | "unknown" };
+
+export function mapReceipt(raw: Record<string, unknown>): Reading {
   const data = Object.fromEntries(
     fields.map((k) => {
       const v = raw[k];
@@ -109,40 +109,48 @@ const pending = (id: string) => and(eq(d.id, id), eq(d.status, "pending"), isNul
 const markFailed = (db: Db, id: string) =>
   db.update(d).set({ status: "failed", updatedAt: new Date() }).where(pending(id));
 
-async function read(db: Db, env: Env, id: string) {
-  const [row] = await db.select().from(d).where(pending(id));
-  if (!row) return;
-  const file = await env.FILES.get(row.objectKey);
-  if (!file) throw Error("Archivo ausente");
-  const qr = parseQr(file.customMetadata?.qr ?? "");
-  if (qr) await file.body.cancel();
-  else if (!(await withinOcrLimit(db, env))) {
-    console.warn("Tope mensual de OCR alcanzado", { id });
-    await file.body.cancel();
-    await markFailed(db, id);
-    return;
-  }
-  const data = qr ? mapReceipt(qr) : await mistral(file, row.mimeType, env.MISTRAL_API_KEY);
+async function save(db: Db, row: Row, data: Reading, extractionSource: "qr" | "ocr") {
   data.issuerName ??= await knownIssuer(db, row.userId, data.issuerTaxId);
-  await db
+  const [saved] = await db
     .update(d)
     .set({
       ...data,
       status: "ready",
       duplicateOfId: await duplicate(db, row, data),
-      extractionSource: qr ? "qr" : "ocr",
+      extractionSource,
       updatedAt: new Date(),
     })
-    .where(pending(id));
+    .where(pending(row.id))
+    .returning();
+  return saved ?? row;
 }
 
-/** Encola la lectura. Si la cola no responde, el comprobante queda en "failed" para reintentar. */
-export async function enqueue(db: Db, env: Env, row: Row): Promise<Row> {
+async function readPhoto(db: Db, env: Env, id: string) {
+  const [row] = await db.select().from(d).where(pending(id));
+  if (!row) return;
+  const file = await env.FILES.get(row.objectKey);
+  if (!file) throw Error("Archivo ausente");
+  if (!(await withinOcrLimit(db, env))) {
+    console.warn("Tope mensual de OCR alcanzado", { id });
+    await file.body.cancel();
+    await markFailed(db, id);
+    return;
+  }
+  await save(db, row, await mistral(file, row.mimeType, env.MISTRAL_API_KEY), "ocr");
+}
+
+/**
+ * El QR ya trae los datos y se guarda al momento; solo las fotos sin QR esperan a Mistral en la cola.
+ * Si algo falla, el comprobante queda en "failed" para reintentar.
+ */
+export async function startReading(db: Db, env: Env, row: Row, qr = ""): Promise<Row> {
   try {
+    const receipt = parseQr(qr);
+    if (receipt) return await save(db, row, mapReceipt(receipt), "qr");
     await env.OCR.send(row.id);
     return row;
   } catch (error) {
-    console.error("No se pudo encolar", { id: row.id, error: String(error) });
+    console.error("No se pudo iniciar la lectura", { id: row.id, error: String(error) });
     await markFailed(db, row.id);
     return { ...row, status: "failed" };
   }
@@ -152,7 +160,7 @@ export async function queue(batch: MessageBatch<string>, env: Env) {
   const db = connect(env);
   for (const msg of batch.messages) {
     try {
-      await read(db, env, msg.body);
+      await readPhoto(db, env, msg.body);
     } catch (error) {
       console.error("Lectura fallida", {
         id: msg.body,

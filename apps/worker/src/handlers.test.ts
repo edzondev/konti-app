@@ -18,8 +18,10 @@ const patch = (id: string, body: object) =>
   request("/documents/" + id, "PATCH", JSON.stringify(body));
 const find = async (id: string) =>
   (await db.select().from(documents).where(eq(documents.id, id)))[0];
-function upload(content: string, type = "application/pdf") {
+const QR = "20100070970|03|B003|32|0.00|42.00|2026-05-07|1|12345678";
+function upload(content: string, type = "application/pdf", qr?: string) {
   const form = new FormData();
+  if (qr) form.append("qr", qr);
   form.append("file", new File([content], "test", { type }));
   return request("/documents", "POST", form);
 }
@@ -73,6 +75,28 @@ it("guarda el archivo y encola solo el identificador", async () => {
   expect(res.status).toBe(201);
   expect(send).toHaveBeenCalledWith(id);
   expect(files.size).toBe(1);
+});
+it("con QR devuelve el comprobante leído sin pasar por la cola", async () => {
+  await addDocument({ userId: "beto", issuerName: "Ajeno" });
+  const first = await upload("a", "image/jpeg", QR);
+  expect(first.status).toBe(201);
+  expect(await first.json()).toMatchObject({
+    status: "ready",
+    extractionSource: "qr",
+    documentNumber: "B003-32",
+    totalAmount: "42.00",
+    issuerName: null,
+  });
+  await addDocument({ issuerName: "Bodega Lima" });
+  const second = await upload("b", "image/jpeg", QR.replace("|32|", "|33|"));
+  expect(await second.json()).toMatchObject({ issuerName: "Bodega Lima" });
+  expect(send).not.toHaveBeenCalled();
+});
+it("al reintentar un comprobante con QR tampoco usa la cola", async () => {
+  const { id } = await addDocument({ status: "failed", documentNumber: null, qr: QR });
+  const res = await request(`/documents/${id}/retry`, "POST");
+  expect(await res.json()).toMatchObject({ status: "ready", documentNumber: "B003-32" });
+  expect(send).not.toHaveBeenCalled();
 });
 it("descarta la copia si ya existe el mismo archivo", async () => {
   const { id } = (await (await upload("uno")).json()) as { id: string };

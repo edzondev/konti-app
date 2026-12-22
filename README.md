@@ -16,10 +16,10 @@ Konti organiza boletas y facturas en soles para entregarlas al contador. El usua
 Neon por HTTP permite conectar Drizzle sin pool ni proxy adicional. El Worker usa Better Auth con Google y Expo bajo `/api/auth`. Las demás rutas requieren la cookie de sesión.
 
 - `POST /documents` recibe multipart con file, source y qr opcional. Máximo 10 MiB por JPG, PNG, WebP o PDF.
-- La app detecta el QR en la captura o imagen y lo adjunta como metadato de R2. La cola solo transporta el ID. El consumidor interpreta el QR y usa Mistral para documentos sin QR válido (primera página). El QR no trae el nombre del comercio ni la moneda: el nombre se toma de un comprobante anterior del mismo RUC y la moneda se asume en soles hasta que el usuario la cambie.
+- La app detecta el QR en la captura o imagen y lo adjunta al subir. Con QR válido, el comprobante se guarda leído al momento. Sin QR, su ID pasa a la cola y Mistral lee la primera página, hasta 10 fotos a la vez (`maxConcurrency`). El QR no trae el nombre del comercio ni la moneda: el nombre se toma de un comprobante anterior del mismo RUC y la moneda se asume en soles hasta que el usuario la cambie.
 - `GET /documents?month=YYYY-MM` agrupa por emisión, usando la captura en Lima si falta la fecha. El comprobante puede cambiar de mes al leerse.
 - `GET /documents/:id`, `GET /documents/:id/image`, `PATCH /documents/:id` y `DELETE /documents/:id` trabajan sobre documentos propios. Para confirmar usa confirmed=true. Los posibles duplicados requieren allowDuplicate=true.
-- `POST /documents/:id/retry` vuelve a encolar una lectura fallida. Una lectura sin respuesta durante 15 minutos se considera fallida.
+- `POST /documents/:id/retry` repite una lectura fallida. Una lectura sin respuesta durante 15 minutos se considera fallida.
 - `GET /exports?month=YYYY-MM` entrega un ZIP con CSV UTF-8 y originales confirmados. Añade `&format=csv` para obtener solo la tabla. Si falta un original en R2, el ZIP incluye `ORIGINALES-AUSENTES.txt`.
 - `DELETE /me` elimina los originales y la cuenta.
 

@@ -23,9 +23,11 @@ export const env = {
     },
     async get(key: string) {
       const file = files.get(key);
-      return file
-        ? Object.assign(new Response(file.bytes), { customMetadata: { qr: file.qr } })
-        : null;
+      return file ? new Response(file.bytes) : null;
+    },
+    async head(key: string) {
+      const file = files.get(key);
+      return file ? { customMetadata: { qr: file.qr } } : null;
     },
     async delete(keys: string | string[]) {
       for (const key of [keys].flat()) files.delete(key);

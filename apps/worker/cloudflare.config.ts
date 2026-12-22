@@ -10,9 +10,9 @@ export default defineConfig({
     observability: { enabled: true },
     triggers: [
       triggers.queue({
-        maxBatchSize: 2,
-        maxBatchTimeout: 1,
-        maxConcurrency: 2,
+        // Cada foto se lee por separado, hasta 10 a la vez entre todos los usuarios.
+        maxBatchSize: 1,
+        maxConcurrency: 10,
         maxRetries: 4,
         name: "konti-ocr",
         retryDelay: 30,

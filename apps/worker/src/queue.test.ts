@@ -9,7 +9,6 @@ vi.mock("./db", async () => {
   return { connect: () => testing.db };
 });
 const mistral = vi.fn();
-const QR = "20100070970|03|B003|32|0.00|42.00|2026-05-07|1|12345678";
 const unread = {
   status: "pending",
   issuerName: null,
@@ -35,26 +34,6 @@ beforeEach(async () => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-it("usa el QR sin enviar la foto a Mistral", async () => {
-  const { id } = await addDocument({ ...unread, qr: QR });
-  const { message, row } = await process(id);
-  expect(row).toMatchObject({
-    status: "ready",
-    extractionSource: "qr",
-    documentNumber: "B003-32",
-    totalAmount: "42.00",
-  });
-  expect(mistral).not.toHaveBeenCalled();
-  expect(message.ack).toHaveBeenCalled();
-});
-it("completa el comercio del QR con uno anterior del mismo RUC y usuario", async () => {
-  await addDocument({ userId: "beto", issuerName: "Ajeno" });
-  const first = await addDocument({ ...unread, qr: QR });
-  expect((await process(first.id)).row).toMatchObject({ issuerName: null });
-  await addDocument({ issuerName: "Bodega Lima" });
-  const second = await addDocument({ ...unread, qr: QR.replace("|32|", "|33|") });
-  expect((await process(second.id)).row).toMatchObject({ issuerName: "Bodega Lima" });
-});
 it("guarda la lectura de Mistral aunque copie títulos y separadores de miles", async () => {
   mistral.mockResolvedValue(
     annotation({
@@ -80,7 +59,10 @@ it("pasa a revisión si Mistral no reconoce ningún dato", async () => {
 });
 it("enlaza la copia con el comprobante anterior", async () => {
   const original = await addDocument({ documentNumber: "B003-00032" });
-  const copy = await addDocument({ ...unread, qr: QR });
+  const copy = await addDocument(unread);
+  mistral.mockResolvedValue(
+    annotation({ issuerTaxId: "20100070970", documentNumber: "B003-32", totalAmount: "42.00" }),
+  );
   expect((await process(copy.id)).row).toMatchObject({ duplicateOfId: original.id });
 });
 it("aplaza el mensaje ante un 429", async () => {
@@ -109,8 +91,9 @@ it("deja de llamar a Mistral al superar el tope mensual", async () => {
   expect(mistral).toHaveBeenCalledTimes(2);
 });
 it("no pisa una corrección hecha antes de terminar la lectura", async () => {
-  const { id } = await addDocument({ issuerName: "Corregido", qr: QR });
+  const { id } = await addDocument({ issuerName: "Corregido" });
   const { message, row } = await process(id);
   expect(row).toMatchObject({ issuerName: "Corregido" });
+  expect(mistral).not.toHaveBeenCalled();
   expect(message.ack).toHaveBeenCalled();
 });

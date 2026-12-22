@@ -4,7 +4,7 @@ import { and, eq, isNull, desc, sql } from "drizzle-orm";
 import { invalid, parseQr } from "@repo/receipt";
 import { auth, connect, type Db, type Env } from "./db";
 import { documents as d, user } from "./schema";
-import { duplicate, enqueue, mapReceipt, queue, type Row } from "./read";
+import { duplicate, mapReceipt, queue, startReading, type Row } from "./read";
 import { archive, csv } from "./export";
 type App = { Bindings: Env; Variables: { db: Db; uid: string } };
 const app = new Hono<App>();
@@ -125,7 +125,7 @@ app.post("/documents", limitReads, bodyLimit({ maxSize: 11 * 1024 * 1024 }), asy
       .where(and(alive(userId), eq(d.sha256, sha256)));
     return c.json({ error: "Ya lo tenías registrado", existing: existing && view(existing) }, 409);
   }
-  return c.json(view(await enqueue(db, c.env, row)), 201);
+  return c.json(view(await startReading(db, c.env, row, metadata.qr)), 201);
 });
 app.use("/documents/:id/*", async (c, next) => {
   if (!/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(c.req.param("id") ?? ""))
@@ -162,7 +162,9 @@ app.post("/documents/:id/retry", limitReads, async (c) => {
     .set({ status: "pending", updatedAt: new Date() })
     .where(owned(uid, row.id))
     .returning();
-  return reset ? c.json(view(await enqueue(db, c.env, reset))) : c.notFound();
+  if (!reset) return c.notFound();
+  const file = await c.env.FILES.head(row.objectKey);
+  return c.json(view(await startReading(db, c.env, reset, file?.customMetadata?.qr)));
 });
 app.patch("/documents/:id", async (c) => {
   const { db, uid } = c.var;

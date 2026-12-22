@@ -6,3 +6,8 @@ allowBuilds:
   workerd: true
 trustLockfile: true
 verifyDepsBeforeRun: false
+# pnpm resuelve los peers automáticos a la última versión. Estas son las que valida Expo SDK 58.
+overrides:
+  "@react-native/metro-config": 0.88.2
+  react: 19.3.0
+  react-dom: 19.3.0

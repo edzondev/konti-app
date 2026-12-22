@@ -157,8 +157,9 @@ export function Sheet({
     </Modal>
   );
 }
-export const money = (n: number) =>
-  "S/ " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const money = (n: number, currency: string | null = "PEN") =>
+  (currency === "USD" ? "US$ " : "S/ ") +
+  n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export function report(error: unknown) {
   alert(error instanceof Error ? error.message : "Intenta nuevamente");
 }

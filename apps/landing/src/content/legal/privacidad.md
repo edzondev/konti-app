@@ -64,7 +64,7 @@ Como titular de tus datos personales, tienes los siguientes derechos, los cuales
 - **Oposición**: Oponerte al tratamiento de tus datos en determinadas circunstancias.
 - **Portabilidad**: Recibir tus datos en un formato estructurado y de uso común.
 
-Puedes ejercer estos derechos directamente desde la App, en la sección **Perfil > Privacidad y datos**, o enviando un correo a **[{{privacyEmail}}](mailto:{{privacyEmail}})**.
+Puedes ejercer estos derechos directamente desde la App, donde puedes ver, corregir, exportar y eliminar tus comprobantes o eliminar tu cuenta desde **Perfil**, o enviando un correo a **[{{privacyEmail}}](mailto:{{privacyEmail}})**.
 
 ## 8. Seguridad de los datos
 

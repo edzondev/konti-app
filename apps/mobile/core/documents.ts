@@ -1,11 +1,15 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseMutationResult,
+} from "@tanstack/react-query";
 import { Alert } from "react-native";
 import { router } from "expo-router";
 import { monthInLima, type DocumentRow } from "@repo/receipt";
 import { api, upload, Duplicate, type Capture } from "../api";
 import { scanFromURLAsync } from "expo-camera";
 import { parseQr } from "@repo/receipt";
-import { report } from "../ui";
 export function showReceipt(id: string) {
   router.push({ pathname: "/comprobante/[id]", params: { id } });
 }
@@ -26,11 +30,15 @@ async function capture(input: Capture) {
 }
 export function useCapture() {
   const cache = useQueryClient();
-  return useMutation({
+  const mutation: UseMutationResult<DocumentRow, Error, Capture> = useMutation({
     mutationKey: ["capture"],
     mutationFn: capture,
-    onError(error) {
-      if (!(error instanceof Duplicate) || !error.existing) return report(error);
+    onError(error, input) {
+      if (!(error instanceof Duplicate) || !error.existing)
+        return Alert.alert("No se guardó el comprobante", error.message, [
+          { text: "Descartar", style: "destructive" },
+          { text: "Reintentar", onPress: () => mutation.mutate(input) },
+        ]);
       const previous = error.existing;
       Alert.alert(error.message, previous.documentNumber ?? "El archivo ya existe", [
         { text: "Cerrar" },
@@ -42,6 +50,7 @@ export function useCapture() {
       cache.setQueryData(["month"], monthInLima(new Date(row.createdAt)));
     },
   });
+  return mutation;
 }
 export function useSelectedMonth() {
   const cache = useQueryClient();

@@ -24,8 +24,14 @@ export function Month({
   const [busy, lock] = useState(false);
   const ready = rows.filter((r) => r.confirmed);
   const pending = rows.length - ready.length;
-  const total = (key: "totalAmount" | "igvAmount") =>
-    money(ready.reduce((sum, r) => sum + Math.round(Number(r[key]) * 100), 0) / 100);
+  const dollars = ready.some((r) => r.currencyCode === "USD");
+  const total = (key: "totalAmount" | "igvAmount", currency = "PEN") =>
+    money(
+      ready
+        .filter((r) => r.currencyCode === currency)
+        .reduce((sum, r) => sum + Math.round(Number(r[key]) * 100), 0) / 100,
+      currency,
+    );
   const start = new Date(month + "-01T12:00:00Z");
   const label = start.toLocaleDateString("es-PE", { month: "long", year: "numeric" });
   function move(step: number) {
@@ -52,6 +58,11 @@ export function Month({
       <T mono color="#CEE6DC">
         IGV {total("igvAmount")}
       </T>
+      {dollars && (
+        <T mono color="#CEE6DC">
+          {total("totalAmount", "USD")} · IGV {total("igvAmount", "USD")}
+        </T>
+      )}
       <T color="white">
         ✓ {ready.length} listos · {pending} pendientes
       </T>
@@ -70,7 +81,6 @@ export function Month({
         contentContainerStyle={styles.body}
         ListHeaderComponent={
           <View style={{ gap: 16 }}>
-            {" "}
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <Button label="Mes anterior" tone="plain" onPress={() => move(-1)}>
                 <ChevronLeft color={green} />
@@ -147,7 +157,7 @@ function LedgerRow({ row: r, open }: { row: DocumentRow; open: (row: DocumentRow
       </View>
       <View style={{ alignItems: "flex-end", gap: 5 }}>
         <T mono strong>
-          {r.totalAmount ? money(Number(r.totalAmount)) : "—"}
+          {r.totalAmount ? money(Number(r.totalAmount), r.currencyCode) : "—"}
         </T>
         <View style={styles.row}>
           {r.confirmed && <Check color={green} size={15} />}

@@ -156,7 +156,7 @@ app.post("/documents/:id/retry", limitReads, async (c) => {
   const { db, uid } = c.var;
   const row = await findOwned(c, c.req.param("id"));
   if (!row) return c.notFound();
-  if (view(row).status !== "failed") return c.json({ error: "Este comprobante ya se leyó" }, 409);
+  if (view(row).status !== "failed") return c.json(view(row));
   const [reset] = await db
     .update(d)
     .set({ status: "pending", updatedAt: new Date() })

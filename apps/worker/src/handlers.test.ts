@@ -106,7 +106,9 @@ it("da por fallida una lectura abandonada y permite reintentarla", async () => {
     status: "pending",
   });
   expect((await request(`/documents/${stuck.id}/retry`, "POST")).status).toBe(200);
-  expect((await request(`/documents/${fresh.id}/retry`, "POST")).status).toBe(409);
+  expect(send).toHaveBeenCalledTimes(1);
+  await request(`/documents/${fresh.id}/retry`, "POST");
+  expect(send).toHaveBeenCalledTimes(1);
 });
 
 it("no confirma datos incompletos", async () => {

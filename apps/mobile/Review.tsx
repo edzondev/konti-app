@@ -10,9 +10,14 @@ const labels: Record<Field, string> = {
   documentType: "Tipo",
   documentNumber: "Serie-número",
   issueDate: "Fecha",
+  currencyCode: "Moneda",
   totalAmount: "Total",
   igvAmount: "IGV",
   clientTaxId: "RUC cliente",
+};
+const options: Partial<Record<Field, string[]>> = {
+  documentType: ["boleta", "factura"],
+  currencyCode: ["PEN", "USD"],
 };
 function clean(k: Field, value: string) {
   if (k === "issueDate")
@@ -65,17 +70,17 @@ function ReceiptField({
       </Pressable>
       {editing === k && (
         <View style={{ gap: 8 }}>
-          {k === "documentType" ? (
-            ["boleta", "factura"].map((type) => (
+          {options[k] ? (
+            options[k].map((option) => (
               <Button
-                key={type}
+                key={option}
                 tone="light"
                 onPress={() => {
-                  change(k, type);
+                  change(k, option);
                   edit(undefined);
                 }}
               >
-                {type}
+                {option}
               </Button>
             ))
           ) : (
@@ -136,6 +141,15 @@ export function Review({
       lock(false);
     }
   }
+  async function retry() {
+    lock(true);
+    try {
+      await api(path + "/retry", "POST");
+      done();
+    } finally {
+      lock(false);
+    }
+  }
   function confirm() {
     if (errors[0]) return edit(errors[0]);
     if (!mismatch) return save(true, duplicate);
@@ -175,9 +189,14 @@ export function Review({
       {row.status === "failed" && (
         <>
           <T color={amber}>
-            No pudimos leerlo. Ingresa los datos tocando cada fila o toma otra foto.
+            No pudimos leerlo. Reintenta la lectura o ingresa los datos tocando cada fila.
           </T>
-          <Button onPress={again}>Tomar otra foto</Button>
+          <Button disabled={busy} onPress={() => retry().catch(report)}>
+            Reintentar lectura
+          </Button>
+          <Button tone="light" onPress={again}>
+            Tomar otra foto
+          </Button>
         </>
       )}
       <Pressable
@@ -193,7 +212,7 @@ export function Review({
             {draft.issuerName || "Comprobante"}
           </T>
           <T mono size={26}>
-            {money(Number(draft.totalAmount) || 0)}
+            {money(Number(draft.totalAmount) || 0, draft.currencyCode)}
           </T>
           <T color={muted}>
             {row.extractionSource === "qr" ? "Leído por QR" : "Revisa el original"}

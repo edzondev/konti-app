@@ -1,0 +1,21 @@
+# Se lanza a mano: envía la última compilación de producción a la prueba cerrada de Google Play.
+name: Enviar Android a la prueba cerrada
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  latest_build:
+    name: Buscar la última compilación
+    type: get-build
+    params:
+      platform: android
+      profile: production
+      distribution: store
+  submit:
+    name: Enviar a Google Play
+    type: submit
+    needs: [latest_build]
+    params:
+      build_id: ${{ needs.latest_build.outputs.build_id }}
+      profile: production

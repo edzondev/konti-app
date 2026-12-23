@@ -1,0 +1,5 @@
+{
+  "workspaces": {
+    "apps/worker": { "entry": ["cloudflare.config.ts", "src/index.ts"] }
+  }
+}

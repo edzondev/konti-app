@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: Cómo Konti trata tus datos personales conforme a la Ley N.° 29733.
-updated: 2026-09-24
+updated: 2026-12-23
 ---
 
 ## 1. Identidad y domicilio del responsable
@@ -14,11 +14,10 @@ Esta Política de Privacidad se rige por la **Ley N.° 29733 – Ley de Protecci
 
 Recopilamos los siguientes datos personales cuando utilizas Konti:
 
-| Categoría | Datos específicos | Origen |
-| --- | --- | --- |
-| **Datos de identificación y contacto** | Nombre, dirección de correo electrónico, identificador de usuario de Google | Proporcionados por ti a través de Google Sign-In |
-| **Datos de comprobantes** | Imágenes de boletas, facturas, recibos y tickets; información extraída de ellos (comercio, monto, fecha, RUC, número de comprobante, IGV) | Proporcionados por ti al escanear o importar un comprobante |
-| **Datos de uso y analítica** | Eventos de uso de la App (p. ej., apertura de sección, comprobante escaneado), tipo de dispositivo, sistema operativo, versión de la App, errores técnicos | Generados automáticamente por el uso de la App, recopilados a través de PostHog y Sentry |
+| Tipo                                   | Datos específicos                                                                                                                         | Origen                                                      |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **Datos de identificación y contacto** | Nombre, dirección de correo electrónico, identificador de usuario de Google                                                               | Proporcionados por ti a través de Google Sign-In            |
+| **Datos de comprobantes**              | Imágenes de boletas, facturas, recibos y tickets; información extraída de ellos (comercio, monto, fecha, RUC, número de comprobante, IGV) | Proporcionados por ti al escanear o importar un comprobante |
 
 **No recopilamos datos sensibles** (como origen racial, salud, opiniones políticas, etc.) ni datos de menores de edad.
 
@@ -26,9 +25,9 @@ Recopilamos los siguientes datos personales cuando utilizas Konti:
 
 Tus datos personales son tratados para las siguientes finalidades:
 
-1. **Prestar el servicio de Konti**: Organizar y clasificar tus comprobantes, generar resúmenes de gastos y mostrar posibles deducciones. La base legal es la **ejecución de la relación contractual** contigo.
-2. **Mejorar la App**: Analizar el uso de la App de forma agregada y anónima para identificar errores y mejorar la experiencia. La base legal es tu **consentimiento** y nuestro **interés legítimo**.
-3. **Comunicarnos contigo**: Enviarte notificaciones relacionadas con el servicio (p. ej., confirmaciones, alertas de seguridad) y, si lo autorizas, comunicaciones informativas. La base legal es la **ejecución del contrato** y tu **consentimiento**.
+1. **Prestar el servicio de Konti**: Organizar tus comprobantes, facilitar su revisión y preparar la entrega mensual que decides compartir. La base legal es la **ejecución de la relación contractual** contigo.
+
+2. **Comunicarnos contigo**: Enviarte notificaciones relacionadas con el servicio (p. ej., confirmaciones, alertas de seguridad) y, si lo autorizas, comunicaciones informativas. La base legal es la **ejecución del contrato** y tu **consentimiento**.
 
 ## 4. Base legal del tratamiento
 
@@ -46,14 +45,11 @@ Conservaremos tus datos personales mientras mantengas tu cuenta activa en Konti.
 
 Para poder ofrecerte el servicio, compartimos ciertos datos con terceros proveedores que actúan como **encargados del tratamiento** bajo nuestras instrucciones y con estrictos acuerdos de confidencialidad (DPA):
 
-| Tercero | Finalidad | Datos compartidos | País |
-| --- | --- | --- | --- |
-| **Google LLC** (Google Sign-In) | Autenticación de usuario | Nombre, correo electrónico | EE. UU. |
-| **Cloudflare, Inc.** (R2) | Almacenamiento de imágenes de comprobantes | Imágenes de comprobantes | EE. UU. (red global) |
-| **Mistral AI** | Reconocimiento óptico de caracteres (OCR) para comprobantes sin QR | Imagen del comprobante | Francia / EE. UU. |
-| **TypeSafe** (System One / Jev) | Extracción de campos del texto OCR (emisor, montos, fecha) | Texto OCR del comprobante (puede incluir nombre o documento del cliente si aparecen impresos) | EE. UU. |
-| **PostHog, Inc.** | Analítica de uso anónima | Eventos de uso, tipo de dispositivo | EE. UU. / UE |
-| **Functional Software, Inc.** (Sentry) | Monitoreo de errores | Trazas de error, datos técnicos | EE. UU. |
+| Tercero                         | Finalidad                                                          | Datos compartidos                               | País              |
+| ------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------- | ----------------- |
+| **Google LLC** (Google Sign-In) | Autenticación de usuario                                           | Nombre, correo electrónico                      | EE. UU.           |
+| **Cloudflare**                  | Procesamiento, base de datos y almacenamiento                      | Cuenta, campos de los comprobantes y originales | Red global        |
+| **Mistral AI**                  | Reconocimiento óptico de caracteres (OCR) para comprobantes sin QR | Imagen del comprobante                          | Francia / EE. UU. |
 
 **No vendemos ni compartimos tus datos personales con fines comerciales o publicitarios con terceros.**
 
@@ -67,7 +63,7 @@ Como titular de tus datos personales, tienes los siguientes derechos, los cuales
 - **Oposición**: Oponerte al tratamiento de tus datos en determinadas circunstancias.
 - **Portabilidad**: Recibir tus datos en un formato estructurado y de uso común.
 
-Puedes ejercer estos derechos directamente desde la App, en la sección **Perfil > Privacidad y datos**, o enviando un correo a **[{{privacyEmail}}](mailto:{{privacyEmail}})**.
+Puedes ejercer estos derechos directamente desde la App, donde puedes ver, corregir, exportar y eliminar tus comprobantes o eliminar tu cuenta desde **Perfil**, o enviando un correo a **[{{privacyEmail}}](mailto:{{privacyEmail}})**.
 
 ## 8. Seguridad de los datos
 

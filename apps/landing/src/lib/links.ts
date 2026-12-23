@@ -7,11 +7,11 @@ export const CONTACT_EMAIL = legalEntity.contactEmail;
 
 /** Paths with trailing slash (matches `trailingSlash: 'always'`). */
 export const routes = {
-	home: "/",
-	terminos: "/terminos/",
-	privacidad: "/privacidad/",
-	comoFunciona: "/#como-funciona",
-	porQueKonti: "/#por-que-konti",
-	faq: "/#preguntas",
-	descargar: "/#descargar",
+  home: "/",
+  terminos: "/terminos/",
+  privacidad: "/privacidad/",
+  comoFunciona: "/#como-funciona",
+  porQueKonti: "/#por-que-konti",
+  faq: "/#preguntas",
+  descargar: "/#descargar",
 } as const;

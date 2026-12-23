@@ -18,9 +18,12 @@ coverage
 # Turbo
 .turbo
 
-# Vercel
-.vercel
+# Cloudflare
+.cloudflare/
+
+# Astro
 .astro/
+
 # Build Outputs
 .next/
 out/
@@ -46,3 +49,7 @@ yarn-error.log*
 
 docs/*
 .codegraph/
+
+.dev.vars
+
+*.tsbuildinfo

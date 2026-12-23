@@ -1,65 +1,41 @@
 ---
-import { ArrowDownLeft, ArrowRight, Check, FileText, ShieldCheck } from "lucide-react";
-
-const classified = [
-	["Plaza Vea Salaverry", "Supermercado", "87.40"],
-	["Osaka Miraflores", "Restaurantes", "184.00"],
-	["Grifo Primax", "Transporte", "60.00"],
+import { Check, FileText } from "lucide-react";
+const files = [
+  ["septiembre.csv", "3 filas"],
+  ["Comprobantes", "3 originales"],
 ] as const;
 ---
 
 <section class="features-section wrap">
-	<div class="section-heading">
-		<span class="eyebrow">UN POCO DE ORDEN. MUCHA CLARIDAD.</span>
-		<span class="mono-note">Lo útil, sin lo complicado.</span>
-	</div>
-	<div class="feature-row">
-		<div class="feature-copy">
-			<span class="feature-count">01 / TODO EN SU LUGAR</span>
-			<h2>Él clasifica.<br /><em>Tú sigues con tu día.</em></h2>
-			<p>
-				Konti sabe que Plaza Vea es supermercado y Osaka, restaurante. Reconoce el comercio y organiza tus gastos, sin que tengas que poner una sola etiqueta.
-			</p>
-			<span class="feature-footnote"><Check size={15} /> No necesitas aprender a usar un Excel.</span>
-		</div>
-		<div class="classification-example">
-			<div class="example-header"><FileText size={17} /><span>DE BOLETA A GASTO ORGANIZADO</span></div>
-			{
-				classified.map(([name, category, amount]) => (
-					<div class="classified-row">
-						<div>
-							<strong>{name}</strong>
-							<small>S/ {amount}</small>
-						</div>
-						<ArrowRight size={17} />
-						<span>{category}</span>
-					</div>
-				))
-			}
-			<div class="example-footer"><span class="small-dot"></span> Así se ve la clasificación · Datos de ejemplo</div>
-		</div>
-	</div>
-	<div class="feature-row deduction-row">
-		<div class="deduction-example">
-			<div class="example-header"><ArrowDownLeft size={18} /><span>PARA CUANDO LLEGUE MARZO</span></div>
-			<h3>3 gastos podrían<br />reducir tu impuesto anual.</h3>
-			<p class="deduction-example-total"><span>S/</span> 308.00 <small>en gastos identificados</small></p>
-			<div class="deduction-category"><span>Restaurantes</span><span>2 gastos</span></div>
-			<div class="deduction-category"><span>Servicios médicos</span><span>1 gasto</span></div>
-			<div class="example-footer">Ejemplo ilustrativo. No es un cálculo de impuestos.</div>
-		</div>
-		<div class="feature-copy">
-			<span class="feature-count">02 / UNA COSA MENOS PARA MARZO</span>
-			<h2>Lo que podría deducirse,<br /><em>a la vista.</em></h2>
-			<p>
-				Algunos gastos podrían aplicar a tu declaración anual. Konti los identifica para que no tengas que buscarlos entre meses de fotos.
-			</p>
-			<div class="tax-disclaimer">
-				<ShieldCheck size={20} />
-				<p>
-					Konti te muestra qué tienes, no calcula tus impuestos. La deducción depende de tu situación y de los requisitos de SUNAT.
-				</p>
-			</div>
-		</div>
-	</div>
+  <div class="section-heading">
+    <span class="eyebrow">TU MES EN ORDEN</span>
+  </div>
+  <div class="feature-row">
+    <div class="feature-copy">
+      <h2>
+        Una revisión.
+        <br />
+        <em>Un solo envío.</em>
+      </h2>
+      <p>
+        Comprueba el RUC, la fecha y los montos. Si algo falta, toca ese dato para corregirlo. Tu
+        contador recibe los comprobantes confirmados con sus originales.
+      </p>
+      <span class="feature-footnote">
+        <Check size={15} /> Tú eliges cuándo compartir.
+      </span>
+    </div>
+    <div class="package-example">
+      <div class="example-header">
+        <FileText size={17} />
+        SEPTIEMBRE · ZIP
+      </div>
+      {files.map(([name, count]) => (
+        <div class="package-row">
+          <strong>{name}</strong>
+          <span>{count}</span>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>

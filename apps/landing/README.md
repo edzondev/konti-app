@@ -32,17 +32,10 @@ En el dev server, revisa la home, `/privacidad/` y `/terminos/`. En la home, cam
 
 ## Despliegue
 
-El sitio es 100 % estático (HTML/CSS/JS en `dist`). No necesita runtime de servidor.
+Se publica en Cloudflare Workers como un Worker de solo archivos estáticos (`konti-landing`), sin adaptador de Astro ni código de servidor. `cloudflare.config.ts` define los dominios y `public/_headers`, la caché de los archivos con hash.
 
-### Vercel
+```bash
+pnpm --filter @repo/landing run deploy
+```
 
-Crea un proyecto con raíz del monorepo y:
-
-| Setting | Valor |
-| --- | --- |
-| Build Command | `pnpm --filter @repo/landing build` |
-| Output Directory | `apps/landing/dist` |
-| Install Command | `pnpm install` |
-| Node.js Version | 24 |
-
-Asigna el dominio personalizado `konti.dev` (no `konti.pe`).
+`konti.dev` y `www.konti.dev` sirven el mismo sitio; la URL canónica es `https://konti.dev`. Si el dominio ya tiene registros DNS hacia otro proveedor, `cf` pide confirmación para reemplazarlos.

@@ -4,64 +4,64 @@ import ogImage from "../assets/og-image.svg";
 import "../styles/global.css";
 
 interface Props {
-	title: string;
-	description: string;
-	canonicalPath?: string;
-	ogTitle?: string;
-	ogDescription?: string;
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
 const {
-	title,
-	description,
-	canonicalPath = "/",
-	ogTitle = title,
-	ogDescription = description,
+  title,
+  description,
+  canonicalPath = "/",
+  ogTitle = title,
+  ogDescription = description,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, Astro.site).href;
 const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 
 const fontsHref =
-	"https://fonts.googleapis.com/css2?family=Geist:wght@300;400;450;500;550;600;650;700&family=Geist+Mono:wght@400;500&family=Lora:ital,wght@1,400;1,500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;450;500;550;600;650;700&family=Geist+Mono:wght@400;500&family=Lora:ital,wght@1,400;1,500&display=swap";
 ---
 
 <!doctype html>
 <html lang="es-PE">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#F5F1EA" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F1EA" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="preload" as="style" href={fontsHref} />
-		<link rel="stylesheet" href={fontsHref} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href={fontsHref} />
+    <link rel="stylesheet" href={fontsHref} />
 
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalUrl} />
-		<link rel="sitemap" href="/sitemap-index.xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-		<meta property="og:title" content={ogTitle} />
-		<meta property="og:description" content={ogDescription} />
-		<meta property="og:image" content={ogImageUrl} />
-		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:type" content="website" />
-		<meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
 
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={ogTitle} />
-		<meta name="twitter:description" content={ogDescription} />
-		<meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
-		<ClientRouter />
-	</head>
-	<body>
-		<div transition:animate="fade">
-			<slot />
-		</div>
-	</body>
+    <ClientRouter />
+  </head>
+  <body>
+    <div transition:animate="fade">
+      <slot />
+    </div>
+  </body>
 </html>

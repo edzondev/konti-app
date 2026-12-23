@@ -36,10 +36,11 @@ export type Capture = {
 };
 export function upload(input: Capture) {
   const data = new FormData();
+  // El fetch de Expo no acepta { uri }: lee el archivo con bytes().
   data.append("file", {
-    uri: input.uri,
     name: "comprobante." + input.type.split("/")[1],
     type: input.type,
+    bytes: () => new File(input.uri).bytes(),
   } as unknown as Blob);
   data.append("source", input.source);
   if (input.qr) data.append("qr", input.qr);

@@ -1,47 +1,12 @@
 {
   "version": "7",
-  "dialect": "postgresql",
+  "dialect": "sqlite",
   "entries": [
     {
       "idx": 0,
-      "version": "7",
-      "when": 1789332847296,
-      "tag": "0000_perfect_reptil",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1789355966504,
-      "tag": "0001_add_igv_row",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1789577878445,
-      "tag": "0002_messy_korg",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1789595492323,
-      "tag": "0003_empty_champions",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1797437418569,
-      "tag": "0004_receipt_review",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1797905184835,
-      "tag": "0005_ocr_usage",
+      "version": "6",
+      "when": 1798041517564,
+      "tag": "0000_inicial",
       "breakpoints": true
     }
   ]

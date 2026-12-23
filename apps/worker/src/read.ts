@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { and, desc, eq, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, isNotNull, lt, ne, or, sql } from "drizzle-orm";
 import { date, fields, monthInLima, parseAmount, parseQr, type Receipt } from "@repo/receipt";
 import { documents as d, ocrUsage } from "./schema";
 import { connect, type Db, type Env } from "./db";
@@ -70,18 +70,18 @@ export async function duplicate(db: Db, row: Row, data: Receipt) {
     .where(
       and(
         eq(d.userId, row.userId),
-        isNull(d.deletedAt),
         ne(d.id, row.id),
         eq(d.issuerTaxId, data.issuerTaxId),
-        sameNumber(data.documentNumber),
+        sql`${unpadded(d.documentNumber)} = ${unpadded(data.documentNumber)}`,
         or(d.confirmed, lt(d.createdAt, row.createdAt)),
       ),
     )
     .limit(1);
   return match?.id ?? null;
 }
-function sameNumber(number: string) {
-  return sql`regexp_replace(upper(${d.documentNumber}), '-0+', '-') = ${number.replace(/-0+/, "-")}`;
+/** "B001-00032" y "B001-32" son el mismo comprobante. */
+function unpadded(number: string | typeof d.documentNumber) {
+  return sql`substr(${number}, 1, instr(${number}, '-')) || ltrim(substr(${number}, instr(${number}, '-') + 1), '0')`;
 }
 
 /** El QR no trae el nombre del comercio: se reutiliza el de un comprobante anterior del mismo RUC. */
@@ -105,7 +105,7 @@ async function withinOcrLimit(db: Db, env: Env) {
   return usage!.pages <= Number(env.OCR_MONTHLY_LIMIT);
 }
 
-const pending = (id: string) => and(eq(d.id, id), eq(d.status, "pending"), isNull(d.deletedAt));
+const pending = (id: string) => and(eq(d.id, id), eq(d.status, "pending"));
 const markFailed = (db: Db, id: string) =>
   db.update(d).set({ status: "failed", updatedAt: new Date() }).where(pending(id));
 

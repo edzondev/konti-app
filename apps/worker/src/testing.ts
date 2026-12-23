@@ -1,12 +1,20 @@
-import { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
-import { vi } from "vitest";
+import { drizzle } from "drizzle-orm/d1";
+import { migrate } from "drizzle-orm/d1/migrator";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
+import { afterAll, vi } from "vitest";
 import type { Env } from "./db";
 import { documents, ocrUsage, user } from "./schema";
 
-/** Postgres en memoria con las migraciones reales, para probar las consultas tal como se ejecutan. */
-export const db = drizzle(new PGlite());
+/** D1 local con las migraciones reales, para probar las consultas tal como se ejecutan. */
+const miniflare = new Miniflare(
+  convertV4MiniflareOptions({
+    modules: true,
+    script: "export default { fetch: () => new Response() }",
+    d1Databases: ["DB"],
+  }),
+);
+afterAll(() => miniflare.dispose());
+export const db = drizzle(await miniflare.getD1Database("DB"));
 await migrate(db, { migrationsFolder: "drizzle" });
 
 const files = new Map<string, { bytes: ArrayBuffer; qr?: string }>();

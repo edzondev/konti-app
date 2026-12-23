@@ -1,4 +1,4 @@
-import { drizzle } from "drizzle-orm/neon-http";
+import { drizzle } from "drizzle-orm/d1";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth";
 import { expo } from "@better-auth/expo";
@@ -6,13 +6,13 @@ import type { InferEnv, UnwrapConfig } from "cf/config";
 import type config from "../cloudflare.config";
 import * as schema from "./schema";
 export type Env = InferEnv<UnwrapConfig<typeof config>["worker"]>;
-export const connect = (env: Env) => drizzle(env.DATABASE_URL);
+export const connect = (env: Env) => drizzle(env.DB);
 export type Db = ReturnType<typeof connect>;
 export function auth(env: Env, db: Db) {
   return betterAuth({
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
-    database: drizzleAdapter(db, { provider: "pg", schema }),
+    database: drizzleAdapter(db, { provider: "sqlite", schema }),
     trustedOrigins: ["appkonti://"],
     plugins: [expo()],
     // Evita dos consultas de sesión por petición durante cinco minutos.

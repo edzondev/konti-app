@@ -19,7 +19,6 @@ export default defineConfig({
       }),
     ],
     env: {
-      DATABASE_URL: bindings.secret(),
       GOOGLE_WEB_CLIENT_ID: bindings.secret(),
       GOOGLE_CLIENT_SECRET: bindings.secret(),
       // No es confidencial, pero en local .dev.vars solo sustituye a los secretos.
@@ -28,6 +27,10 @@ export default defineConfig({
       MISTRAL_API_KEY: bindings.secret(),
       // Tope de páginas enviadas a Mistral por mes entre todos los usuarios.
       OCR_MONTHLY_LIMIT: bindings.text("1000"),
+      DB: bindings.d1({
+        id: "f5822460-a9ee-4e2d-a911-58dbc7e418a8",
+        name: "konti",
+      }),
       FILES: bindings.r2({
         name: "app-konti",
       }),

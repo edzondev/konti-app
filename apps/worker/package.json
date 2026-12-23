@@ -8,13 +8,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node --env-file-if-exists=.dev.vars migrate.mjs",
+    "db:migrate": "cf d1 migrations apply f5822460-a9ee-4e2d-a911-58dbc7e418a8 --dir drizzle",
     "deploy": "cf deploy"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.31",
     "@better-auth/expo": "1.7.31",
-    "@neondatabase/serverless": "1.2.2",
     "@repo/receipt": "workspace:*",
     "better-auth": "1.7.31",
     "client-zip": "2.6.0",
@@ -24,12 +23,12 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.2.0",
     "@cloudflare/workers-types": "5.20261217.1",
-    "@electric-sql/pglite": "0.6.3",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "26.6.12",
     "cf": "1.2.0",
     "drizzle-kit": "0.31.11",
     "fflate": "^0.8.4",
+    "miniflare": "5.20261216.0",
     "typescript": "7.1.2",
     "vite": "8.4.4",
     "vitest": "5.1.2"

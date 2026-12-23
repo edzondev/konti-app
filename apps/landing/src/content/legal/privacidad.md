@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: Cómo Konti trata tus datos personales conforme a la Ley N.° 29733.
-updated: 2026-09-24
+updated: 2026-12-23
 ---
 
 ## 1. Identidad y domicilio del responsable
@@ -45,12 +45,11 @@ Conservaremos tus datos personales mientras mantengas tu cuenta activa en Konti.
 
 Para poder ofrecerte el servicio, compartimos ciertos datos con terceros proveedores que actúan como **encargados del tratamiento** bajo nuestras instrucciones y con estrictos acuerdos de confidencialidad (DPA):
 
-| Tercero                         | Finalidad                                                          | Datos compartidos                   | País                     |
-| ------------------------------- | ------------------------------------------------------------------ | ----------------------------------- | ------------------------ |
-| **Google LLC** (Google Sign-In) | Autenticación de usuario                                           | Nombre, correo electrónico          | EE. UU.                  |
-| **Cloudflare**                  | Procesamiento y almacenamiento                                     | Comprobantes y originales           | Red global               |
-| **Neon**                        | Base de datos                                                      | Cuenta y campos de los comprobantes | Según región configurada |
-| **Mistral AI**                  | Reconocimiento óptico de caracteres (OCR) para comprobantes sin QR | Imagen del comprobante              | Francia / EE. UU.        |
+| Tercero                         | Finalidad                                                          | Datos compartidos                               | País              |
+| ------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------- | ----------------- |
+| **Google LLC** (Google Sign-In) | Autenticación de usuario                                           | Nombre, correo electrónico                      | EE. UU.           |
+| **Cloudflare**                  | Procesamiento, base de datos y almacenamiento                      | Cuenta, campos de los comprobantes y originales | Red global        |
+| **Mistral AI**                  | Reconocimiento óptico de caracteres (OCR) para comprobantes sin QR | Imagen del comprobante                          | Francia / EE. UU. |
 
 **No vendemos ni compartimos tus datos personales con fines comerciales o publicitarios con terceros.**
 

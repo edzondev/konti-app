@@ -1,6 +1,6 @@
 import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import { and, eq, isNull, desc, sql } from "drizzle-orm";
+import { and, eq, desc, sql } from "drizzle-orm";
 import { invalid, parseQr } from "@repo/receipt";
 import { auth, connect, type Db, type Env } from "./db";
 import { documents as d, user } from "./schema";
@@ -8,8 +8,7 @@ import { duplicate, mapReceipt, queue, startReading, type Row } from "./read";
 import { archive, csv } from "./export";
 type App = { Bindings: Env; Variables: { db: Db; uid: string } };
 const app = new Hono<App>();
-const alive = (uid: string) => and(eq(d.userId, uid), isNull(d.deletedAt));
-const owned = (uid: string, id: string) => and(alive(uid), eq(d.id, id));
+const owned = (uid: string, id: string) => and(eq(d.userId, uid), eq(d.id, id));
 // Los reintentos de la cola duran unos nueve minutos. Pasado este plazo ya nadie leerá el archivo.
 const STUCK_MS = 15 * 60_000;
 function view(r: Row) {
@@ -42,11 +41,12 @@ async function monthRows(c: Context<App>, month: string) {
     .from(d)
     .where(
       and(
-        alive(c.var.uid),
-        sql`to_char(coalesce(${d.issueDate},(${d.createdAt} at time zone 'America/Lima')::date),'YYYY-MM')=${month}`,
+        eq(d.userId, c.var.uid),
+        // Lima está siempre en UTC-5.
+        sql`substr(coalesce(${d.issueDate}, date(${d.createdAt} / 1000, 'unixepoch', '-5 hours')), 1, 7) = ${month}`,
       ),
     )
-    .orderBy(desc(d.issueDate), desc(d.createdAt));
+    .orderBy(sql`${d.issueDate} desc nulls first`, desc(d.createdAt));
 }
 const validMonth: MiddlewareHandler<App> = async (c, next) => {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(c.req.query("month") ?? ""))
@@ -122,7 +122,7 @@ app.post("/documents", limitReads, bodyLimit({ maxSize: 11 * 1024 * 1024 }), asy
     const [existing] = await db
       .select()
       .from(d)
-      .where(and(alive(userId), eq(d.sha256, sha256)));
+      .where(and(eq(d.userId, userId), eq(d.sha256, sha256)));
     return c.json({ error: "Ya lo tenías registrado", existing: existing && view(existing) }, 409);
   }
   return c.json(view(await startReading(db, c.env, row, metadata.qr)), 201);

@@ -51,6 +51,21 @@ it("agrupa por emisión y, si falta la fecha, por el día de captura en Lima", a
   expect(rows.map((r) => r.id).sort()).toEqual([issued.id, captured.id].sort());
   expect(JSON.stringify(rows)).not.toContain(issued.objectKey);
 });
+it("muestra primero los que no tienen fecha y luego los más recientes", async () => {
+  const at = { createdAt: new Date("2026-01-10T12:00:00Z") };
+  const first = await addDocument({ ...at, issueDate: "2026-01-02" });
+  const undated = await addDocument({ ...at, issueDate: null });
+  const last = await addDocument({ ...at, issueDate: "2026-01-09" });
+  const res = await request("/documents?month=2026-01");
+  const rows = (await res.json()) as { id: string }[];
+  expect(rows.map((r) => r.id)).toEqual([undated.id, last.id, first.id]);
+});
+it("al borrar el original, la copia queda sin aviso de duplicado", async () => {
+  const original = await addDocument();
+  const copy = await addDocument({ duplicateOfId: original.id });
+  expect((await request("/documents/" + original.id, "DELETE")).status).toBe(204);
+  expect(await find(copy.id)).toMatchObject({ duplicateOfId: null });
+});
 it("oculta los comprobantes de otra persona", async () => {
   const { id } = await addDocument({ status: "failed" });
   as("beto");

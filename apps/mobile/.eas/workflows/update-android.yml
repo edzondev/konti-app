@@ -1,0 +1,14 @@
+# Se lanza a mano: publica los cambios de JavaScript a quienes ya tienen esta versión de la app.
+name: Publicar actualización
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  update:
+    name: Publicar en producción
+    type: update
+    environment: production
+    params:
+      channel: production
+      platform: android

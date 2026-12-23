@@ -35,3 +35,4 @@ La base D1 `konti`, el bucket `app-konti` y la cola `konti-ocr` están en la mis
 
 - Google: el cliente web debe tener `https://api.konti.dev/api/auth/callback/google` como URI de redirección.
 - App: `EXPO_PUBLIC_API_URL=https://api.konti.dev` se define en EAS. Desde `apps/mobile`, compila con `eas build --platform android --profile production` y luego envía esa compilación a la prueba cerrada de Google Play con `eas workflow:run submit-android.yml`.
+- Si el cambio de la app es solo de JavaScript y no sube la versión, publícalo sin pasar por Google Play con `eas workflow:run update-android.yml`.

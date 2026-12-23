@@ -29,8 +29,9 @@ Las pruebas del Worker aplican las migraciones sobre una D1 local, sin servicios
 
 ## Publicar
 
-1. `konti.dev` debe ser una zona activa en la misma cuenta de Cloudflare que el bucket `app-konti` y la cola `konti-ocr`. El dominio se define en `apps/worker/cloudflare.config.ts`.
-2. Carga los secretos de `.dev.vars.example` con `BETTER_AUTH_URL=https://api.konti.dev`. Usa `BETTER_AUTH_SECRET` nuevo y aleatorio.
-3. Añade `https://api.konti.dev/api/auth/callback/google` a los redirect URI del cliente web de Google.
-4. Ejecuta `db:migrate` contra la base de producción y luego `pnpm --filter @repo/worker deploy`. Las migraciones solo añaden columnas y tablas, así que el servidor anterior sigue funcionando.
-5. Define `EXPO_PUBLIC_API_URL=https://api.konti.dev` en EAS y distribuye la app 2.0. Mantén el servidor anterior hasta que nadie use la versión previa.
+Cada push a `master` que cambia el Worker lo publica en `api.konti.dev` desde Cloudflare (Workers Builds, en los ajustes de `konti-api`). Compila, aplica las migraciones pendientes de D1 y despliega. Si una migración falla, no se despliega. Las migraciones corren antes que el código nuevo, así que deben ser compatibles con la versión publicada.
+
+La base D1 `konti`, el bucket `app-konti` y la cola `konti-ocr` están en la misma cuenta que la zona `konti.dev`. Los secretos de `.dev.vars.example` se cargan una sola vez en los ajustes del Worker.
+
+- Google: el cliente web debe tener `https://api.konti.dev/api/auth/callback/google` como URI de redirección.
+- App: define `EXPO_PUBLIC_API_URL=https://api.konti.dev` en EAS y genera la versión 2.0.

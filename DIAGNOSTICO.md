@@ -24,7 +24,7 @@
 
 - Servidor anterior, adaptador HTTP, multipart externo, SDK S3 y despliegue anterior al pasar las pruebas del Worker.
 - Límite local, telemetría del servidor y extracción sin cola porque no sobreviven al ciclo de una petición.
-- Segundo proveedor OCR, arbitraje de campos y clasificación porque bastan QR, Mistral y revisión humana.
+- Segundo proveedor OCR, arbitraje de campos y clasificación porque bastan QR, un modelo de IA y revisión humana.
 - Resumen, sugerencias de gasto, clasificación manual y cálculos tributarios porque quedan fuera de la entrega mensual.
 - Panel inicial, administración de dispositivos, opciones futuras y descarga JSON porque duplican o distraen del flujo principal.
 - Editor completo y heurística que ordena montos del QR porque ocultan errores de lectura.

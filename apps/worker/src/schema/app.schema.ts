@@ -61,7 +61,7 @@ export const documents = sqliteTable(
   ],
 );
 
-/** Páginas enviadas a Mistral por mes (America/Lima), para respetar OCR_MONTHLY_LIMIT. */
+/** Lecturas con IA por mes (America/Lima), para respetar OCR_MONTHLY_LIMIT. */
 export const ocrUsage = sqliteTable("ocr_usage", {
   month: text("month").primaryKey(),
   pages: integer("pages").notNull(),

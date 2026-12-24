@@ -20,9 +20,11 @@ await migrate(db, { migrationsFolder: "drizzle" });
 const files = new Map<string, { bytes: ArrayBuffer; qr?: string }>();
 export const send = vi.fn();
 export const limit = vi.fn();
+export const run = vi.fn();
+export const toMarkdown = vi.fn();
 export const env = {
   OCR_MONTHLY_LIMIT: "2",
-  MISTRAL_API_KEY: "key",
+  AI: { run, toMarkdown },
   OCR: { send },
   UPLOADS: { limit },
   FILES: {
